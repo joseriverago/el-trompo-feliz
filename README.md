@@ -164,11 +164,12 @@ Los 9 diagramas están en [`docs/uml`](docs/uml/README.md), en PlantUML y en PNG
 
 ## Gestión del proyecto
 
-- Scrum en Jira, espacio **ETF**: épicas, historias de usuario, tareas técnicas, 2 sprints y las releases v1.0 y v2.0.
+- Scrum en Jira, espacio **ETF**: épicas, historias de usuario, tareas técnicas, 3 sprints y las releases v1.0 y v2.0.
 - Cada historia o tarea se desarrolla en una rama `feature/ETF-<número>-<descripción>` y se integra a `main` con un pull request.
 - Cada commit cita la clave de Jira, por ejemplo: `ETF-28 crea la estructura del repositorio`.
 - Documentos de Scrum:
   - [Product Backlog](docs/scrum/product-backlog.md) y [Definición de Listo y de Terminado](docs/scrum/definicion-de-listo-y-terminado.md).
   - Sprint 1 (21/11/2026): [Sprint Review](docs/scrum/sprint-1-review.md) y [Retrospectiva](docs/scrum/sprint-1-retrospectiva.md). Velocidad: 5 puntos.
   - Sprint 2 (22/11/2026): [Sprint Planning](docs/scrum/sprint-2-planning.md), [Sprint Review](docs/scrum/sprint-2-review.md) y [Retrospectiva](docs/scrum/sprint-2-retrospectiva.md). Velocidad: 24 puntos; con él se terminó la release v1.0.
-- Las capturas de cada paso están en [`docs/evidencias/sprint-1`](docs/evidencias/sprint-1) y [`docs/evidencias/sprint-2`](docs/evidencias/sprint-2).
+  - Sprint 3 (22 al 28/11/2026): [Sprint Planning](docs/scrum/sprint-3-planning.md), [Sprint Review](docs/scrum/sprint-3-review.md) y [Retrospectiva](docs/scrum/sprint-3-retrospectiva.md). Velocidad: 31 puntos; con él se completó la release v2.0.
+- Las capturas de cada paso están en [`docs/evidencias/sprint-1`](docs/evidencias/sprint-1), [`sprint-2`](docs/evidencias/sprint-2) y [`sprint-3`](docs/evidencias/sprint-3).

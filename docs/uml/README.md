@@ -30,6 +30,11 @@ Se necesita Java, [PlantUML](https://plantuml.com/download) (`plantuml.jar`) y [
 - Estereotipos para el rol de cada elemento: `<<boundary>>`, `<<control>>` y `<<entity>>` en el análisis; `<<controller>>`, `<<service>>`, `<<guard>>` y `<<dto>>` en el diseño.
 - Las leyendas (`legend`) explican las decisiones que no se ven en las flechas.
 - Ningún diagrama contiene contraseñas, tokens ni cadenas de conexión: solo nombres de variables.
+- **Distribución**, para que salga bien al primer intento:
+  - ninguna imagen pasa de 4096 px, porque PlantUML la corta: una secuencia larga se divide en dos vistas (06b y 06c, 06d y 06e);
+  - sin multiplicidades en las aristas entre nodos anidados, porque se montan sobre los rótulos;
+  - sin `linetype ortho` ni enlaces ocultos en los despliegues: se usa `left to right direction`;
+  - fuente Arial: con Java 8, PlantUML dibuja Segoe UI siempre en negrita, y tampoco está disponible el motor ELK.
 
 ## 1. Casos de uso
 
