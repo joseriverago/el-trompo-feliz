@@ -22,6 +22,15 @@ Se necesita Java, [PlantUML](https://plantuml.com/download) (`plantuml.jar`) y [
 ./generar.ps1 -PlantUml C:\ruta\plantuml.jar -Dot C:\ruta\graphviz\bin\dot.exe
 ```
 
+## Reglas de PlantUML usadas
+
+- Un archivo `.puml` por vista; el nombre del archivo es el mismo que el de `@startuml`, así la imagen se llama igual.
+- Todos empiezan con `!include estilo.iuml`: los colores, la fuente y la resolución se cambian en un solo lugar.
+- Las clases, operaciones, rutas y mensajes usan los nombres del código; cuando el código cambia, se corrige el diagrama y se regenera su imagen.
+- Estereotipos para el rol de cada elemento: `<<boundary>>`, `<<control>>` y `<<entity>>` en el análisis; `<<controller>>`, `<<service>>`, `<<guard>>` y `<<dto>>` en el diseño.
+- Las leyendas (`legend`) explican las decisiones que no se ven en las flechas.
+- Ningún diagrama contiene contraseñas, tokens ni cadenas de conexión: solo nombres de variables.
+
 ## 1. Casos de uso
 
 ![Casos de uso](png/01-casos-de-uso.png)
@@ -58,12 +67,12 @@ Se dividen en tres vistas para que cada una se lea bien. **B** = frontera (panta
 
 | Paquete | Casos de uso | Controles de análisis | Módulo del backend | Páginas del frontend |
 |---|---|---|---|---|
-| Catálogo | CU-01, CU-02, CU-03 | ControlCatalogo | `backend/src/juguetes` (hecho), `categorias` | `/`, `/juguetes/[id]` (hechas) |
-| Usuarios | CU-04, CU-05, CU-06 | ControlCuentas | `backend/src/usuarios`, `auth` (registro, inicio de sesión y `JwtAuthGuard` hechos) | `/registro`, `/iniciar-sesion` (hechas) |
-| Carrito | CU-07, CU-08 | ControlCarrito | `backend/src/carrito` (hecho) | botón «Agregar al carrito», contador y `/carrito` con subtotales y total (hechos) |
-| Pedidos | CU-09, CU-11 | ControlPedidos | `backend/src/pedidos` (generar y consultar un pedido hechos) | `/comprar` (hecha), `/mis-pedidos` |
-| Pagos | CU-10 | ControlPago | `backend/src/pagos` (pago simulado hecho) | `/pedidos/[numero]/pago` (formulario de pago y confirmación, hechos) |
-| Administración | CU-12 … CU-15 | ControlAdminCatalogo, ControlAdminPedidos | rutas protegidas para el rol ADMINISTRADOR en `juguetes`, `categorias` y `pedidos` | `/admin/...` |
+| Catálogo | CU-01, CU-02, CU-03 | ControlCatalogo | `backend/src/juguetes`, `categorias` | `/` (con búsqueda y filtros), `/juguetes/[id]` |
+| Usuarios | CU-04, CU-05, CU-06 | ControlCuentas | `backend/src/usuarios`, `auth` | `/registro`, `/iniciar-sesion` y «Cerrar sesión» en el encabezado |
+| Carrito | CU-07, CU-08 | ControlCarrito | `backend/src/carrito` | botón «Agregar al carrito», contador y `/carrito` |
+| Pedidos | CU-09, CU-11 | ControlPedidos | `backend/src/pedidos` | `/comprar`, `/pedidos`, `/pedidos/[numero]` |
+| Pagos | CU-10 | ControlPago | `backend/src/pagos` | `/pedidos/[numero]/pago` |
+| Administración | CU-12 … CU-15 | ControlAdminCatalogo, ControlAdminPedidos | rutas protegidas para el rol ADMINISTRADOR en `juguetes`, `categorias` y `pedidos` | `/admin/juguetes`, `/admin/categorias`, `/admin/inventario`, `/admin/pedidos` |
 
 ## 4. Clases de diseño
 
@@ -79,7 +88,7 @@ Tres vistas: el modelo de dominio (entidades de TypeORM) y los controllers y ser
 - **Controller + service.** Cada módulo de NestJS tiene un controller, que expone las rutas HTTP, y un service, que aplica las reglas del negocio usando el `Repository` de TypeORM.
 - **Seguridad.** `JwtAuthGuard` identifica al usuario a partir del JWT, y `RolesGuard` deja pasar solo al rol ADMINISTRADOR. El `usuarioId` siempre sale del token, nunca del cuerpo de la petición.
 - **Pago en una transacción.** `PagosService.pagar()` revisa la tarjeta y el pedido; si se aprueba, marca el pedido como Pagado (`PedidosService.marcarPagado`), descuenta el stock (`JuguetesService.descontarStock`) y guarda el `Pago` en una sola transacción. Si algo falla, no se guarda nada.
-- **Ya implementado.** `JuguetesController` y `JuguetesService` con `listarCatalogo` y `obtenerDetalle` (HU-01, HU-02); `AuthController`, `AuthService` y `UsuariosService` con `registrar` (HU-03) e `iniciarSesion` (HU-04); `JwtAuthGuard`, `AuthService.verificarToken`, `JuguetesService.verificarStock` y `CarritoController`/`CarritoService` con `obtener` y `agregar` (HU-05), y con `cambiarCantidad` y `quitar`/`quitarItem` (HU-06); `Carrito.calcularTotal` e `ItemCarrito.calcularSubtotal` (HU-07); `PedidosController`/`PedidosService` con `generar`/`generarPedido` y `obtenerMio`/`obtenerPedido`, `CarritoService.vaciar` y las entidades `Pedido`, `DetallePedido` y `DatosEntrega` (HU-08); `PagosController`/`PagosService` con `pagar`, `PedidosService.marcarPagado`, `JuguetesService.descontarStock` y la entidad `Pago` (HU-09). El resto de nombres guía las próximas historias.
+- **Implementado.** Con la release v2.0, todas las clases y operaciones de las tres vistas están en el código con los mismos nombres.
 - **El hash no sale de la base de datos.** La columna `contrasena_hash` tiene `select: false`: solo `UsuariosService.buscarConContrasena` la lee, y solo para el inicio de sesión.
 
 ## 5. Subsistemas con interfaces
@@ -103,11 +112,11 @@ Tres vistas: el modelo de dominio (entidades de TypeORM) y los controllers y ser
 | ControlPedidos | PedidosController, PedidosService | IPedidos |
 | ControlPago | PagosController, PagosService | IPagos |
 | ControlAdminCatalogo | JuguetesController, CategoriasController (rutas con RolesGuard) | IAdminCatalogo, IInventario |
-| ControlAdminPedidos | PedidosController (rutas con RolesGuard) | IAdminPedidos |
+| ControlAdminPedidos | AdminPedidosController, PedidosService (rutas con RolesGuard) | IAdminPedidos |
 
 ## 6. Secuencia
 
-Cada diagrama de secuencia se hace junto con la historia que implementa su caso de uso, con los mismos nombres de clases y métodos que el código. La excepción es CU-12 Gestionar productos (06d y 06e): sus historias (HU-12 y HU-20) son de la release v2.0, así que su diagrama es el diseño que guiará esa implementación, con los nombres de las clases de diseño (04b) y de las interfaces (05b).
+Cada diagrama de secuencia se hace junto con la historia que implementa su caso de uso, con los mismos nombres de clases y métodos que el código. CU-12 Gestionar productos (06d y 06e) se diseñó antes que sus historias (HU-12 y HU-20) y guio su implementación en la release v2.0, con los nombres de las clases de diseño (04b) y de las interfaces (05b).
 
 ![Secuencia: agregar producto al carrito](png/06a-secuencia-agregar-carrito.png)
 

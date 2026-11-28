@@ -24,7 +24,6 @@ class Usuario <<entity>> {
   - contrasenaHash: string
   - rol: Rol
   - creadoEn: Date
-  + esAdministrador(): boolean
 }
 class Categoria <<entity>> {
   - id: number
@@ -40,9 +39,6 @@ class Juguete <<entity>> {
   - edadMaxima: number
   - stock: number
   - activo: boolean
-  + estaAgotado(): boolean
-  + hayStockPara(cantidad: number): boolean
-  + tieneStockBajo(): boolean
 }
 class Carrito <<entity>> {
   - id: number
@@ -62,7 +58,7 @@ class Pedido <<entity>> {
   - creadoEn: Date
   + calcularTotal(): number
   + estaPendiente(): boolean
-  + avanzarA(nuevo: EstadoPedido): void
+  + puedeAvanzarA(nuevo: EstadoPedido): boolean
 }
 class DetallePedido <<entity>> {
   - id: number
@@ -104,9 +100,10 @@ legend bottom
   • ItemCarrito no copia el precio: el carrito siempre muestra el precio actual. Un juguete aparece una sola vez por carrito (UNIQUE).
   • calcularSubtotal() y calcularTotal() (HU-07) cuentan en céntimos enteros: 24.90 × 3 da 74.70, sin errores de redondeo.
   • DetallePedido copia nombre y precio del juguete al generar el pedido (HU-08); Juguete.activo = falso lo saca del catálogo sin borrarlo.
-  • Pedido, DetallePedido y DatosEntrega ya están en el código (HU-08): numero sigue el formato TF-AAAAMMDD-NNNNNN y es UNIQUE.
-  • avanzarA() solo permite Pendiente → Pagado → Enviado → Entregado.
-  • Pago ya está en el código (HU-09): guarda cada intento, aprobado o rechazado, con solo los últimos 4 dígitos; un índice único parcial admite un solo pago aprobado por pedido.
+  • El numero del pedido sigue el formato TF-AAAAMMDD-NNNNNN y es UNIQUE (HU-08).
+  • puedeAvanzarA() permite al administrador Pagado → Enviado → Entregado (HU-15); de Pendiente a Pagado se pasa solo con el pago (HU-09).
+  • Pago guarda cada intento, aprobado o rechazado, con solo los últimos 4 dígitos; un índice único parcial admite un solo pago aprobado por pedido.
+  • «Agotado» lo calcula la API (stock 0) y «Stock bajo» la tienda (5 unidades o menos, HU-13): no son columnas ni métodos de Juguete.
   • El stock se descuenta con IInventario.descontarStock(), un UPDATE condicional (stock >= cantidad) en la transacción del pago; un CHECK impide que quede negativo.
 endlegend
 @enduml

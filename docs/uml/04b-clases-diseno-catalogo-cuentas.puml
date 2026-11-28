@@ -7,18 +7,18 @@ skinparam ranksep 70
 title Clases de diseño (2/3) · Catálogo, cuentas y seguridad (backend NestJS)
 
 class JuguetesController <<controller>> {
-  + listarCatalogo(filtros: FiltrosCatalogo): Promise<JugueteCatalogo[]>
+  + listarCatalogo(filtros: FiltrosCatalogoDto): Promise<JugueteCatalogo[]>
   + obtenerDetalle(id: number): Promise<JugueteDetalle>
-  + registrar(datos: GuardarJugueteDto): Promise<JugueteDetalle>
+  + registrar(datos: RegistrarJugueteDto): Promise<JugueteDetalle>
   + editar(id: number, datos: GuardarJugueteDto): Promise<JugueteDetalle>
   + eliminar(id: number): Promise<void>
   + actualizarStock(id: number, datos: ActualizarStockDto): Promise<JugueteDetalle>
 }
 class JuguetesService <<service>> {
   - juguetes: Repository<Juguete>
-  + listarCatalogo(filtros: FiltrosCatalogo): Promise<JugueteCatalogo[]>
+  + listarCatalogo(filtros: FiltrosCatalogoDto): Promise<JugueteCatalogo[]>
   + obtenerDetalle(id: number): Promise<JugueteDetalle>
-  + registrar(datos: GuardarJugueteDto): Promise<Juguete>
+  + registrar(datos: RegistrarJugueteDto): Promise<Juguete>
   + editar(id: number, datos: GuardarJugueteDto): Promise<Juguete>
   + desactivar(id: number): Promise<void>
   + actualizarStock(id: number, stock: number): Promise<Juguete>
@@ -33,6 +33,7 @@ class CategoriasController <<controller>> {
 }
 class CategoriasService <<service>> {
   - categorias: Repository<Categoria>
+  - juguetes: Repository<Juguete>
   + listar(): Promise<Categoria[]>
   + crear(nombre: string): Promise<Categoria>
   + renombrar(id: number, nombre: string): Promise<Categoria>
@@ -59,9 +60,27 @@ class JwtAuthGuard <<guard>> {
   + canActivate(contexto: ExecutionContext): boolean
 }
 class RolesGuard <<guard>> {
-  - rolesPermitidos: Rol[]
+  - reflector: Reflector
   + canActivate(contexto: ExecutionContext): boolean
 }
+
+class GuardarJugueteDto <<dto>> {
+  + nombre, descripcion, imagenUrl: string
+  + precio, categoriaId: number
+  + edadMinima, edadMaxima: number
+}
+class RegistrarJugueteDto <<dto>> {
+  + stock: number
+}
+class FiltrosCatalogoDto <<dto>> {
+  + nombre?: string
+  + categoriaId?: number
+  + edad?: RangoEdad
+  + precioMin?, precioMax?: number
+}
+GuardarJugueteDto <|-- RegistrarJugueteDto
+JuguetesController ..> GuardarJugueteDto
+JuguetesController ..> FiltrosCatalogoDto
 
 class Juguete <<entity>>
 class Categoria <<entity>>
@@ -77,6 +96,7 @@ AuthService --> "1" UsuariosService
 
 JuguetesService ..> Juguete
 CategoriasService ..> Categoria
+CategoriasService ..> Juguete : cuenta los de\nuna categoría
 UsuariosService ..> Usuario
 
 JwtAuthGuard --> "1" AuthService
@@ -87,9 +107,9 @@ RolesGuard ..> JwtAuthGuard : después de
 legend bottom
   • Cada módulo NestJS tiene un controller (rutas HTTP) y un service (reglas del negocio); el service usa el Repository de TypeORM.
   • La contraseña se guarda con bcrypt; el inicio de sesión devuelve un JWT que el frontend envía en la cabecera Authorization.
-  • JwtAuthGuard identifica al usuario; RolesGuard deja pasar solo al rol ADMINISTRADOR en las rutas de administración.
+  • JwtAuthGuard identifica al usuario; RolesGuard lee con el Reflector el decorador @Roles y deja pasar solo al rol ADMINISTRADOR
+     (@SoloAdministrador() aplica los dos guards).
   • buscarConContrasena es la única consulta que lee el hash de la contraseña (columna con select: false); solo la usa iniciarSesion.
-  • Ya están implementados listarCatalogo y obtenerDetalle (HU-01, HU-02), registrar (HU-03), iniciarSesion (HU-04),
-     y JwtAuthGuard, verificarToken y verificarStock (HU-05); el resto de nombres guía las próximas historias.
+  • Todas las operaciones de esta vista están en el código (release v2.0).
 endlegend
 @enduml
