@@ -70,8 +70,12 @@ function suscribir(oyente: () => void): () => void {
   };
 }
 
+/** true desde que el usuario presiona «Cerrar sesión» hasta que vuelve a entrar. */
+let cerradaPorElUsuario = false;
+
 /** Guarda la sesión en el navegador; se conserva al recargar la página. */
 export function guardarSesion(sesion: Sesion): void {
+  cerradaPorElUsuario = false;
   localStorage.setItem(CLAVE, JSON.stringify(sesion));
   oyentes.forEach((oyente) => oyente());
 }
@@ -80,6 +84,16 @@ export function guardarSesion(sesion: Sesion): void {
 export function borrarSesion(): void {
   localStorage.removeItem(CLAVE);
   oyentes.forEach((oyente) => oyente());
+}
+
+/** «Cerrar sesión» (HU-18): olvida la sesión porque el usuario lo pidió. */
+export function cerrarSesion(): void {
+  cerradaPorElUsuario = true;
+  borrarSesion();
+}
+
+export function fueCerradaPorElUsuario(): boolean {
+  return cerradaPorElUsuario;
 }
 
 /**
