@@ -9,18 +9,18 @@ title Subsistemas e interfaces (2/2) · Operaciones de cada interfaz y clase que
 
 package "Catálogo" <<subsystem>> {
   interface ICatalogo {
-    + listarCatalogo(filtros: FiltrosCatalogo): Promise<JugueteCatalogo[]>
+    + listarCatalogo(filtros: FiltrosCatalogoDto): Promise<JugueteCatalogo[]>
     + obtenerDetalle(id: number): Promise<JugueteDetalle>
-    + listarCategorias(): Promise<Categoria[]>
+    + listar(): Promise<Categoria[]>
   }
   interface IAdminCatalogo {
-    + registrarJuguete(datos: GuardarJugueteDto): Promise<Juguete>
-    + editarJuguete(id: number, datos: GuardarJugueteDto): Promise<Juguete>
-    + desactivarJuguete(id: number): Promise<void>
+    + registrar(datos: RegistrarJugueteDto): Promise<Juguete>
+    + editar(id: number, datos: GuardarJugueteDto): Promise<Juguete>
+    + desactivar(id: number): Promise<void>
     + actualizarStock(id: number, stock: number): Promise<Juguete>
-    + crearCategoria(nombre: string): Promise<Categoria>
-    + renombrarCategoria(id: number, nombre: string): Promise<Categoria>
-    + eliminarCategoria(id: number): Promise<void>
+    + crear(nombre: string): Promise<Categoria>
+    + renombrar(id: number, nombre: string): Promise<Categoria>
+    + eliminar(id: number): Promise<void>
   }
   interface IInventario {
     + verificarStock(jugueteId: number, cantidad: number): Promise<Juguete>
@@ -61,6 +61,7 @@ package "Pedidos" <<subsystem>> {
   }
   interface IAdminPedidos {
     + listarTodos(estado?: EstadoPedido): Promise<Pedido[]>
+    + obtenerParaAdministrador(numero: string): Promise<Pedido>
     + cambiarEstado(numero: string, nuevo: EstadoPedido): Promise<Pedido>
   }
   class PedidosService <<service>>
@@ -91,10 +92,9 @@ IAdminCatalogo -[hidden]-> PedidosService
 ISesion -[hidden]-> PagosService
 
 legend bottom
-  • Cada interfaz la realiza un service de NestJS (flecha de realización); listarCategorias y las operaciones de categorías las realiza CategoriasService.
+  • Cada interfaz la realiza un service de NestJS (flecha de realización). En el catálogo, las operaciones de juguetes las realiza
+     JuguetesService, y listar, crear, renombrar y eliminar categorías, CategoriasService.
   • Las operaciones que reciben un EntityManager participan en una transacción: vaciar() en la del pedido (HU-08), marcarPagado() y descontarStock() en la del pago.
-  • Los nombres coinciden con las clases de diseño (04b, 04c) y con el código; ya están implementadas listarCatalogo, obtenerDetalle,
-     registrar, iniciarSesion, verificarToken, verificarStock, obtenerCarrito, agregarJuguete, cambiarCantidad, quitarItem, vaciar,
-     generarPedido, obtenerPedido, marcarPagado, descontarStock y pagar.
+  • Los nombres coinciden con las clases de diseño (04b, 04c) y con el código: todas las operaciones están implementadas (release v2.0).
 endlegend
 @enduml

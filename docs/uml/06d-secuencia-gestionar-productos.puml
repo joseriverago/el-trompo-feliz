@@ -67,7 +67,7 @@ else sesión de administrador
       Pagina --> Administrador : mensaje junto a cada campo\ny foco en el primero; no se\nllama a la API (HU-12, criterio 4)
     else datos completos
       Pagina -> Pagina : desactiva «Guardar» mientras espera\n(un doble clic no registra dos juguetes)
-      Pagina -> Guard : POST /juguetes (nuevo) o\nPUT /juguetes/{id} (editar)\nGuardarJugueteDto\nAuthorization: Bearer token
+      Pagina -> Guard : POST /juguetes (RegistrarJugueteDto)\no PUT /juguetes/{id} (GuardarJugueteDto)\nAuthorization: Bearer token
       activate Guard
       Guard -> Guard : verificarToken(token)\ncon AuthService (ISesion)
       alt token inválido o vencido
@@ -81,7 +81,7 @@ else sesión de administrador
           Roles --> Pagina : 403 «No tienes permiso\npara esta acción»
           Pagina --> Administrador : «Tu cuenta no tiene acceso\na la administración»
         else ADMINISTRADOR
-          Roles -> Controller : registrar(datos) o editar(id, datos)\n(el pipe valida GuardarJugueteDto:\nsi falla, 400 con un mensaje por campo)
+          Roles -> Controller : registrar(datos) o editar(id, datos)\n(el pipe valida el DTO:\nsi falla, 400 con un mensaje por campo)
           deactivate Roles
           activate Controller
           Controller -> Juguetes : registrar(datos) o\neditar(id, datos)
@@ -94,7 +94,7 @@ else sesión de administrador
             opt 0 filas: el juguete no existe o ya fue eliminado
               Juguetes --> Controller : NotFoundException
               Controller --> Pagina : 404 «Juguete no encontrado»
-              Pagina --> Administrador : «Este juguete ya no existe»\ny vuelve a leer la lista
+              Pagina --> Administrador : «Este juguete ya no existe:\notro administrador lo eliminó»
             end
           end
           opt la categoría ya no existe (falla la FK categoria_id)
@@ -118,7 +118,7 @@ end
 deactivate Pagina
 
 legend bottom
-  • Es el diseño de HU-12 (release v2.0, Sprint 3): todavía no está en el código. Usa los nombres de las clases de diseño (04b) y de IAdminCatalogo (05b);
+  • HU-12 (release v2.0, Sprint 3), implementada con los nombres de las clases de diseño (04b) y de IAdminCatalogo (05b);
      VistaAdminJuguetes y FormularioJuguete realizan la frontera PantallaAdminJuguetes del análisis (02c). Eliminar juguetes (HU-20) sigue en el diagrama 06e.
   • Doble protección: la tienda no muestra la administración a quien no es administrador, y la API exige JwtAuthGuard y luego RolesGuard
      (rol ADMINISTRADOR) en POST, PUT y DELETE /juguetes. La lista usa la ruta pública del catálogo, que solo devuelve juguetes activos.

@@ -36,7 +36,23 @@ José Luis Rivera Gonzales: Product Owner, Scrum Master y Developer.
 
 El pago es simulado: no se cobra nada ni se contacta a ningún banco. Una tarjeta que termina en `0000` se rechaza a propósito, para probar el caso de pago rechazado. Del pago solo se guardan los últimos 4 dígitos.
 
-**Release v2.0 · Seguimiento y administración (pendiente, HU-10 a HU-20):** historial y estado de los pedidos, búsqueda y filtros del catálogo, cierre de sesión, y gestión de juguetes, categorías, stock y pedidos por el administrador. Está en el [Product Backlog](docs/scrum/product-backlog.md) para un Sprint 3, si el docente amplía el plazo.
+**Release v2.0 · Seguimiento y administración (Sprint 3):**
+
+| Historia | Quién y qué puede hacer | Página |
+|---|---|---|
+| HU-10 | El cliente ve su historial de pedidos | `/pedidos` |
+| HU-11 | El cliente ve el detalle y el estado de un pedido | `/pedidos/{numero}` |
+| HU-12 | El administrador registra y edita juguetes | `/admin/juguetes` |
+| HU-13 | El administrador actualiza el stock y ve cuáles tienen stock bajo | `/admin/inventario` |
+| HU-14 | El administrador ve todos los pedidos y los filtra por estado | `/admin/pedidos` |
+| HU-15 | El administrador marca un pedido como Enviado o Entregado | `/admin/pedidos/{numero}` |
+| HU-16 | El visitante busca juguetes por nombre | `/` |
+| HU-17 | El visitante filtra por categoría, edad y precio | `/` |
+| HU-18 | El cliente cierra su sesión | encabezado |
+| HU-19 | El administrador gestiona las categorías | `/admin/categorias` |
+| HU-20 | El administrador elimina juguetes (se desactivan, no se borran) | `/admin/juguetes` |
+
+Las páginas de `/admin` y sus rutas de la API solo admiten cuentas con rol administrador. La cuenta de administrador se crea con los datos semilla (`npm run db:preparar`).
 
 ## Tecnologías
 
@@ -45,7 +61,7 @@ El pago es simulado: no se cobra nada ni se contacta a ningún banco. Una tarjet
 | Frontend | Next.js 16 (App Router), React 19 y Tailwind CSS 4, en TypeScript | Vercel |
 | Backend | API REST con NestJS 12 y TypeORM, en TypeScript. Sesión con JWT y contraseñas cifradas con bcrypt | Render |
 | Base de datos | PostgreSQL 18 | Neon |
-| Pruebas | Vitest (147 pruebas en el backend) | — |
+| Pruebas | Vitest (243 pruebas en el backend y 84 en el frontend, con Testing Library) | — |
 | Modelado | PlantUML | — |
 
 Las dos aplicaciones usan Node.js 24.
@@ -55,8 +71,9 @@ Las dos aplicaciones usan Node.js 24.
 | Método y ruta | Descripción | Requiere sesión |
 |---|---|---|
 | `GET /salud` | Estado de la API y de la base de datos | No |
-| `GET /juguetes` | Catálogo de juguetes activos | No |
+| `GET /juguetes` | Catálogo de juguetes activos; filtra con `nombre`, `categoriaId`, `edad`, `precioMin` y `precioMax` | No |
 | `GET /juguetes/:id` | Detalle de un juguete | No |
+| `GET /categorias` | Categorías ordenadas por nombre | No |
 | `POST /auth/registro` | Crea la cuenta de un cliente y devuelve la sesión | No |
 | `POST /auth/inicio-sesion` | Inicia sesión y devuelve el token JWT | No |
 | `GET /carrito` | Carrito del cliente con subtotales y total | Sí |
@@ -64,8 +81,19 @@ Las dos aplicaciones usan Node.js 24.
 | `PATCH /carrito/items/:itemId` | Cambia la cantidad de una línea | Sí |
 | `DELETE /carrito/items/:itemId` | Quita un juguete del carrito | Sí |
 | `POST /pedidos` | Genera el pedido con los datos de entrega | Sí |
+| `GET /pedidos` | Historial de pedidos del cliente | Sí |
 | `GET /pedidos/:numero` | Consulta un pedido del cliente | Sí |
 | `POST /pedidos/:numero/pago` | Paga el pedido con la tarjeta simulada | Sí |
+| `POST /juguetes` | Registra un juguete | Administrador |
+| `PUT /juguetes/:id` | Edita un juguete | Administrador |
+| `PATCH /juguetes/:id/stock` | Fija el stock | Administrador |
+| `DELETE /juguetes/:id` | Elimina (desactiva) un juguete | Administrador |
+| `POST /categorias` | Registra una categoría | Administrador |
+| `PUT /categorias/:id` | Cambia el nombre de una categoría | Administrador |
+| `DELETE /categorias/:id` | Elimina una categoría sin juguetes | Administrador |
+| `GET /admin/pedidos` | Todos los pedidos, con filtro `estado` | Administrador |
+| `GET /admin/pedidos/:numero` | Detalle de cualquier pedido | Administrador |
+| `PATCH /admin/pedidos/:numero/estado` | Marca el pedido Enviado o Entregado | Administrador |
 
 Las rutas que requieren sesión esperan la cabecera `Authorization: Bearer <token>`.
 
@@ -110,10 +138,11 @@ El frontend llama a `http://localhost:4000` si no se define `NEXT_PUBLIC_API_URL
 
 ```bash
 cd backend
-npm test                  # 147 pruebas con Vitest
+npm test                  # 243 pruebas con Vitest
 npm run build
 
 cd ../frontend
+npm test                  # 84 pruebas con Vitest y Testing Library
 npm run build
 ```
 
@@ -135,11 +164,12 @@ Los 9 diagramas están en [`docs/uml`](docs/uml/README.md), en PlantUML y en PNG
 
 ## Gestión del proyecto
 
-- Scrum en Jira, espacio **ETF**: épicas, historias de usuario, tareas técnicas, 2 sprints y las releases v1.0 y v2.0.
+- Scrum en Jira, espacio **ETF**: épicas, historias de usuario, tareas técnicas, 3 sprints y las releases v1.0 y v2.0.
 - Cada historia o tarea se desarrolla en una rama `feature/ETF-<número>-<descripción>` y se integra a `main` con un pull request.
 - Cada commit cita la clave de Jira, por ejemplo: `ETF-28 crea la estructura del repositorio`.
 - Documentos de Scrum:
   - [Product Backlog](docs/scrum/product-backlog.md) y [Definición de Listo y de Terminado](docs/scrum/definicion-de-listo-y-terminado.md).
   - Sprint 1 (21/11/2026): [Sprint Review](docs/scrum/sprint-1-review.md) y [Retrospectiva](docs/scrum/sprint-1-retrospectiva.md). Velocidad: 5 puntos.
   - Sprint 2 (22/11/2026): [Sprint Planning](docs/scrum/sprint-2-planning.md), [Sprint Review](docs/scrum/sprint-2-review.md) y [Retrospectiva](docs/scrum/sprint-2-retrospectiva.md). Velocidad: 24 puntos; con él se terminó la release v1.0.
-- Las capturas de cada paso están en [`docs/evidencias/sprint-1`](docs/evidencias/sprint-1) y [`docs/evidencias/sprint-2`](docs/evidencias/sprint-2).
+  - Sprint 3 (22 al 28/11/2026): [Sprint Planning](docs/scrum/sprint-3-planning.md), [Sprint Review](docs/scrum/sprint-3-review.md) y [Retrospectiva](docs/scrum/sprint-3-retrospectiva.md). Velocidad: 31 puntos; con él se completó la release v2.0.
+- Las capturas de cada paso están en [`docs/evidencias/sprint-1`](docs/evidencias/sprint-1), [`sprint-2`](docs/evidencias/sprint-2) y [`sprint-3`](docs/evidencias/sprint-3).

@@ -11,9 +11,9 @@ skinparam database {
 title Implementación (1/2) · Componentes del repositorio y sus dependencias
 
 package "Frontend web · frontend/src (Next.js 16 · React 19 · TypeScript)" as PF {
-  component "Páginas\n<size:10>app/: /, /juguetes/[id], /registro, /iniciar-sesion,</size>\n<size:10>/carrito, /comprar, /pedidos/[numero]/pago</size>" as Paginas
-  component "Componentes de interfaz\n<size:10>components/: Catalogo, VistaCarrito,</size>\n<size:10>FormularioEntrega, FormularioPago…</size>" as Interfaz
-  component "Clientes de la API\n<size:10>lib/: juguetes, auth, carrito,</size>\n<size:10>pedidos, pagos, sesion</size>" as Clientes
+  component "Páginas\n<size:10>app/: /, /juguetes/[id], /registro, /iniciar-sesion,</size>\n<size:10>/carrito, /comprar, /pedidos/..., /admin/...</size>" as Paginas
+  component "Componentes de interfaz\n<size:10>components/: Catalogo, VistaCarrito,</size>\n<size:10>FormularioPago, VistaAdminJuguetes…</size>" as Interfaz
+  component "Clientes de la API\n<size:10>lib/: juguetes, categorias, auth, carrito,</size>\n<size:10>pedidos, pagos, sesion, admin-*</size>" as Clientes
 }
 
 package "Backend API · backend/src (NestJS 12 · TypeORM · TypeScript)" as PB {
@@ -22,9 +22,11 @@ package "Backend API · backend/src (NestJS 12 · TypeORM · TypeScript)" as PB 
   () "ICarrito" as ICarrito
   () "IPedidos" as IPedidos
   () "IPagos" as IPagos
+  () "IAdminCatalogo" as IAdminCatalogo
+  () "IAdminPedidos" as IAdminPedidos
 
   component "Usuarios y autenticación\n<size:10>auth/, usuarios/</size>\n<size:10>AuthModule, UsuariosModule</size>" as Usuarios <<subsystem>>
-  component "Catálogo\n<size:10>juguetes/, categorias/</size>\n<size:10>JuguetesModule</size>" as Catalogo <<subsystem>>
+  component "Catálogo\n<size:10>juguetes/, categorias/</size>\n<size:10>JuguetesModule, CategoriasModule</size>" as Catalogo <<subsystem>>
   component "Carrito\n<size:10>carrito/</size>\n<size:10>CarritoModule</size>" as Carrito <<subsystem>>
   component "Pedidos\n<size:10>pedidos/</size>\n<size:10>PedidosModule</size>" as Pedidos <<subsystem>>
   component "Pagos\n<size:10>pagos/</size>\n<size:10>PagosModule</size>" as Pagos <<subsystem>>
@@ -56,6 +58,8 @@ Clientes ..> ICatalogo
 Clientes ..> ICarrito
 Clientes ..> IPedidos
 Clientes ..> IPagos
+Clientes ..> IAdminCatalogo
+Clientes ..> IAdminPedidos
 
 ' Interfaces que proporciona cada módulo (lo que exporta su *.module.ts).
 IAutenticacion -- Usuarios
@@ -63,10 +67,13 @@ ICatalogo -- Catalogo
 ICarrito -- Carrito
 IPedidos -- Pedidos
 IPagos -- Pagos
+IAdminCatalogo -- Catalogo
+IAdminPedidos -- Pedidos
 Usuarios -- ISesion
 Catalogo -- IInventario
 
 ' Interfaces que requiere cada módulo (lo que importa su *.module.ts).
+Catalogo ..> ISesion
 Carrito ..> ISesion
 Carrito ..> IInventario
 Pedidos ..> ISesion
@@ -90,6 +97,6 @@ legend bottom
      IInventario es JuguetesService, ICarrito es CarritoService e IPedidos es PedidosService.
   • La tienda llama a la API desde el navegador por HTTPS con JSON (lib/), con el JWT guardado en localStorage; nunca toca la base de datos.
   • Arranque y configuración abre la conexión con PostgreSQL (TypeORM + pg, con TLS), activa CORS y el pipe de validación de los DTO.
-  • IAdminCatalogo e IAdminPedidos (05a) todavía no tienen código: llegan con la administración (release v2.0).
+  • IAdminCatalogo e IAdminPedidos (05a) son las rutas de administración: además de la sesión exigen el rol ADMINISTRADOR.
 endlegend
 @enduml

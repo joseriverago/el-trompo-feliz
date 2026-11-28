@@ -25,8 +25,11 @@ class PedidosController <<controller>> {
   + generar(usuario: UsuarioSesion, datos: DatosEntregaDto): Promise<PedidoDto>
   + listarMios(usuario: UsuarioSesion): Promise<PedidoResumenDto[]>
   + obtenerMio(usuario: UsuarioSesion, numero: string): Promise<PedidoDto>
-  + listarTodos(estado?: EstadoPedido): Promise<PedidoResumenDto[]>
-  + cambiarEstado(numero: string, datos: CambiarEstadoDto): Promise<PedidoDto>
+}
+class AdminPedidosController <<controller>> {
+  + listar(filtro: FiltroPedidosDto): Promise<PedidoAdminResumenDto[]>
+  + obtener(numero: string): Promise<PedidoAdminDto>
+  + cambiarEstado(numero: string, datos: CambiarEstadoDto): Promise<PedidoAdminDto>
 }
 class PedidosService <<service>> {
   - pedidos: Repository<Pedido>
@@ -35,6 +38,7 @@ class PedidosService <<service>> {
   + listarMisPedidos(usuarioId: number): Promise<Pedido[]>
   + obtenerPedido(usuarioId: number, numero: string): Promise<Pedido>
   + listarTodos(estado?: EstadoPedido): Promise<Pedido[]>
+  + obtenerParaAdministrador(numero: string): Promise<Pedido>
   + cambiarEstado(numero: string, nuevo: EstadoPedido): Promise<Pedido>
   + marcarPagado(gestor: EntityManager, pedido: Pedido): Promise<void>
   - generarNumero(): string
@@ -69,6 +73,7 @@ hide Pago members
 
 CarritoController --> "1" CarritoService
 PedidosController --> "1" PedidosService
+AdminPedidosController --> "1" PedidosService
 PagosController --> "1" PagosService
 PagosController ..> TarjetaDto
 
@@ -95,13 +100,11 @@ end note
 
 legend bottom
   • Todas las rutas de esta vista usan JwtAuthGuard: el usuarioId sale del token, nunca del cuerpo de la petición.
-  • Ya están implementados obtener/obtenerCarrito y agregar/agregarJuguete (HU-05; su secuencia está en el diagrama 06a),
-     cambiarCantidad y quitar/quitarItem (HU-06), generar/generarPedido, obtenerMio/obtenerPedido y vaciar (HU-08; su secuencia está en el diagrama 06b),
-     y pagar, marcarPagado y descontarStock (HU-09; su secuencia está en el diagrama 06c).
+  • Todas las operaciones están en el código; las secuencias del carrito, la compra y el pago son los diagramas 06a, 06b y 06c.
   • cambiarCantidad() y quitarItem() buscan la línea dentro del carrito del usuario del token: con la línea de otro cliente responden 404.
   • generarPedido() verifica el stock de cada línea; luego guarda el pedido Pendiente y llama a vaciar() en la misma transacción (fuenteDatos).
   • obtenerPedido() busca por número y por usuarioId, así un cliente no puede ver el pedido de otro («Pedido no encontrado»).
-  • listarTodos() y cambiarEstado() usan además RolesGuard (solo ADMINISTRADOR).
+  • AdminPedidosController usa además RolesGuard (solo ADMINISTRADOR); cambiarEstado() hace un UPDATE condicional al estado leído (HU-15).
   • marcarPagado() y descontarStock() son UPDATE condicionales (solo si sigue Pendiente, solo si hay stock): dos pagos simultáneos no cobran dos veces ni venden de más.
   • TarjetaDto solo existe durante la petición: del pago se guardan los últimos 4 dígitos y el resultado.
 endlegend
