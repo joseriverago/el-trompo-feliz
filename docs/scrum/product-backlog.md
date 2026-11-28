@@ -394,18 +394,19 @@ Las historias se estiman en puntos de historia con la baraja de Planning Poker y
 - **Sprints necesarios:** 60 ÷ 30 = 2 sprints.
 - **Velocidad real del Sprint 1:** 5 puntos (HU-01 y HU-02). El sprint concentró la infraestructura y el modelado UML, que no llevan puntos; el detalle está en la [Sprint Review del Sprint 1](sprint-1-review.md#6-burndown-y-velocidad). El alcance del Sprint 2 se ajusta en su Sprint Planning.
 - **Velocidad real del Sprint 2:** 24 puntos (HU-03 a HU-09), todo lo comprometido. Las 3 tareas técnicas (T-06 a T-08) también se terminaron; el detalle está en la [Sprint Review del Sprint 2](sprint-2-review.md#6-burndown-y-velocidad).
-- **Proyección para v2.0:** con 24 puntos por sprint, las 6 historias de prioridad Alta (HU-10 a HU-15, 18 puntos) caben en un Sprint 3. Las 5 de prioridad Media (HU-16 a HU-20, 13 puntos) entrarían por orden si queda capacidad; si no, pasarían a un Sprint 4.
+- **Velocidad real del Sprint 3:** 31 puntos (HU-10 a HU-20), todo lo comprometido, terminado el 28/11/2026, 5 días después del fin previsto; el detalle está en la [Sprint Review del Sprint 3](sprint-3-review.md#6-burndown-y-velocidad).
+- **Estado:** el Product Backlog queda sin historias pendientes: 20 de 20 historias y 60 de 60 puntos.
 
 | Release | Contenido | Sprint | Puntos | Fecha | Estado |
 |---|---|---|---|---|---|
 | v1.0: Compra en línea | HU-01 a HU-09 | Sprint 1 (HU-01 y HU-02) y Sprint 2 (HU-03 a HU-09) | 29 | 22/11/2026 (fin del Sprint 2) | Terminada y publicada |
-| v2.0: Seguimiento y administración | HU-10 a HU-20 | Sprint 3, si el docente amplía el plazo | 31 | Por confirmar | En el Product Backlog |
+| v2.0: Seguimiento y administración | HU-10 a HU-20 | Sprint 3 | 31 | 28/11/2026 | Terminada y publicada |
 
 **Objetivos de los sprints (Sprint Goal)**
 
 - **Sprint 1:** «Un cliente puede registrarse, encontrar un juguete, armar su carrito y completar una compra con pago simulado».
 - **Sprint 2:** «Un cliente puede registrarse, armar su carrito y completar una compra con pago simulado que descuenta el stock, y los 9 diagramas UML quedan completos y coherentes con el código». Se redefinió en el [Sprint 2 Planning](sprint-2-planning.md), porque HU-03 a HU-09 pasaron del Sprint 1 al Sprint 2.
-- **Sprint 3 (si el docente amplía el plazo):** «El cliente sigue el estado de sus pedidos y el administrador gestiona juguetes, categorías, stock y pedidos». Era la meta original del Sprint 2.
+- **Sprint 3:** «El cliente sigue sus pedidos y cierra sesión, el visitante busca y filtra el catálogo, y el administrador gestiona juguetes, stock, categorías y pedidos; la release v2.0 queda publicada». Se fijó en el [Sprint 3 Planning](sprint-3-planning.md).
 
 ## 12. Casos de uso previstos (trazabilidad)
 

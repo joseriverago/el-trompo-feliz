@@ -36,7 +36,7 @@ José Luis Rivera Gonzales: Product Owner, Scrum Master y Developer.
 
 El pago es simulado: no se cobra nada ni se contacta a ningún banco. Una tarjeta que termina en `0000` se rechaza a propósito, para probar el caso de pago rechazado. Del pago solo se guardan los últimos 4 dígitos.
 
-**Release v2.0 · Seguimiento y administración (Sprint 3):**
+**Release v2.0 · Seguimiento y administración (terminada en el Sprint 3, publicada el 28/11/2026):**
 
 | Historia | Quién y qué puede hacer | Página |
 |---|---|---|
