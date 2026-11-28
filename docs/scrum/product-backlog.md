@@ -71,24 +71,24 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | HU-01 | ETF-8 | Ver el catálogo de juguetes | Catálogo | 3 | Más alta | v1.0 | 1 | CU-01 |
 | 2 | HU-02 | ETF-9 | Ver el detalle de un juguete | Catálogo | 2 | Más alta | v1.0 | 1 | CU-02 |
-| 3 | HU-03 | ETF-10 | Registrarme como cliente | Cuentas | 3 | Más alta | v1.0 | 1 | CU-04 |
-| 4 | HU-04 | ETF-11 | Iniciar sesión | Cuentas | 3 | Más alta | v1.0 | 1 | CU-05 |
-| 5 | HU-05 | ETF-12 | Agregar un juguete al carrito | Carrito | 3 | Más alta | v1.0 | 1 | CU-07 |
-| 6 | HU-06 | ETF-13 | Cambiar cantidades y quitar juguetes del carrito | Carrito | 3 | Alta | v1.0 | 1 | CU-08 |
-| 7 | HU-07 | ETF-14 | Ver subtotales y total del carrito | Carrito | 2 | Alta | v1.0 | 1 | CU-08 |
-| 8 | HU-08 | ETF-15 | Ingresar los datos de entrega y generar el pedido | Compra | 5 | Más alta | v1.0 | 1 | CU-09 |
-| 9 | HU-09 | ETF-16 | Pagar el pedido con pago simulado | Compra | 5 | Más alta | v1.0 | 1 | CU-09, CU-10 |
-| 10 | HU-10 | ETF-17 | Consultar mi historial de pedidos | Pedidos del cliente | 2 | Alta | v2.0 | 2 | CU-11 |
-| 11 | HU-11 | ETF-18 | Ver el detalle y el estado de un pedido | Pedidos del cliente | 2 | Alta | v2.0 | 2 | CU-11 |
-| 12 | HU-12 | ETF-19 | Registrar y editar juguetes | Admin. catálogo | 5 | Alta | v2.0 | 2 | CU-12 |
-| 13 | HU-13 | ETF-20 | Actualizar el stock | Admin. catálogo | 3 | Alta | v2.0 | 2 | CU-14 |
-| 14 | HU-14 | ETF-21 | Consultar los pedidos de la tienda | Admin. pedidos | 3 | Alta | v2.0 | 2 | CU-15 |
-| 15 | HU-15 | ETF-22 | Cambiar el estado de un pedido | Admin. pedidos | 3 | Alta | v2.0 | 2 | CU-15 |
-| 16 | HU-16 | ETF-23 | Buscar juguetes por nombre | Catálogo | 2 | Media | v2.0 | 2 | CU-03 |
-| 17 | HU-17 | ETF-24 | Filtrar juguetes por categoría, edad y precio | Catálogo | 5 | Media | v2.0 | 2 | CU-03 |
-| 18 | HU-18 | ETF-25 | Cerrar sesión | Cuentas | 1 | Media | v2.0 | 2 | CU-06 |
-| 19 | HU-19 | ETF-26 | Gestionar categorías | Admin. catálogo | 3 | Media | v2.0 | 2 | CU-13 |
-| 20 | HU-20 | ETF-27 | Eliminar juguetes | Admin. catálogo | 2 | Media | v2.0 | 2 | CU-12 |
+| 3 | HU-03 | ETF-10 | Registrarme como cliente | Cuentas | 3 | Más alta | v1.0 | 2 | CU-04 |
+| 4 | HU-04 | ETF-11 | Iniciar sesión | Cuentas | 3 | Más alta | v1.0 | 2 | CU-05 |
+| 5 | HU-05 | ETF-12 | Agregar un juguete al carrito | Carrito | 3 | Más alta | v1.0 | 2 | CU-07 |
+| 6 | HU-06 | ETF-13 | Cambiar cantidades y quitar juguetes del carrito | Carrito | 3 | Alta | v1.0 | 2 | CU-08 |
+| 7 | HU-07 | ETF-14 | Ver subtotales y total del carrito | Carrito | 2 | Alta | v1.0 | 2 | CU-08 |
+| 8 | HU-08 | ETF-15 | Ingresar los datos de entrega y generar el pedido | Compra | 5 | Más alta | v1.0 | 2 | CU-09 |
+| 9 | HU-09 | ETF-16 | Pagar el pedido con pago simulado | Compra | 5 | Más alta | v1.0 | 2 | CU-09, CU-10 |
+| 10 | HU-10 | ETF-17 | Consultar mi historial de pedidos | Pedidos del cliente | 2 | Alta | v2.0 | 3 | CU-11 |
+| 11 | HU-11 | ETF-18 | Ver el detalle y el estado de un pedido | Pedidos del cliente | 2 | Alta | v2.0 | 3 | CU-11 |
+| 12 | HU-12 | ETF-19 | Registrar y editar juguetes | Admin. catálogo | 5 | Alta | v2.0 | 3 | CU-12 |
+| 13 | HU-13 | ETF-20 | Actualizar el stock | Admin. catálogo | 3 | Alta | v2.0 | 3 | CU-14 |
+| 14 | HU-14 | ETF-21 | Consultar los pedidos de la tienda | Admin. pedidos | 3 | Alta | v2.0 | 3 | CU-15 |
+| 15 | HU-15 | ETF-22 | Cambiar el estado de un pedido | Admin. pedidos | 3 | Alta | v2.0 | 3 | CU-15 |
+| 16 | HU-16 | ETF-23 | Buscar juguetes por nombre | Catálogo | 2 | Media | v2.0 | 3 | CU-03 |
+| 17 | HU-17 | ETF-24 | Filtrar juguetes por categoría, edad y precio | Catálogo | 5 | Media | v2.0 | 3 | CU-03 |
+| 18 | HU-18 | ETF-25 | Cerrar sesión | Cuentas | 1 | Media | v2.0 | 3 | CU-06 |
+| 19 | HU-19 | ETF-26 | Gestionar categorías | Admin. catálogo | 3 | Media | v2.0 | 3 | CU-13 |
+| 20 | HU-20 | ETF-27 | Eliminar juguetes | Admin. catálogo | 2 | Media | v2.0 | 3 | CU-12 |
 | | | | **Total** | | **60** | | | | |
 
 ## 6. Detalle de las historias
@@ -119,7 +119,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-03 · Registrarme como cliente
 
-**Clave esperada:** ETF-10 · **Épica:** ETF-2 Cuentas de cliente · **Puntos:** 3 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 1) · **Caso de uso:** CU-04 Registrarse
+**Clave esperada:** ETF-10 · **Épica:** ETF-2 Cuentas de cliente · **Puntos:** 3 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 2) · **Caso de uso:** CU-04 Registrarse
 
 > Como **visitante**, quiero **crear una cuenta con mi nombre, correo y contraseña**, para **poder comprar y consultar mis pedidos**.
 
@@ -132,7 +132,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-04 · Iniciar sesión
 
-**Clave esperada:** ETF-11 · **Épica:** ETF-2 Cuentas de cliente · **Puntos:** 3 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 1) · **Caso de uso:** CU-05 Iniciar sesión
+**Clave esperada:** ETF-11 · **Épica:** ETF-2 Cuentas de cliente · **Puntos:** 3 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 2) · **Caso de uso:** CU-05 Iniciar sesión
 
 > Como **cliente**, quiero **iniciar sesión con mi correo y contraseña**, para **usar mi carrito y ver mis pedidos**.
 
@@ -144,7 +144,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-05 · Agregar un juguete al carrito
 
-**Clave esperada:** ETF-12 · **Épica:** ETF-3 Carrito de compras · **Puntos:** 3 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 1) · **Caso de uso:** CU-07 Agregar producto al carrito
+**Clave esperada:** ETF-12 · **Épica:** ETF-3 Carrito de compras · **Puntos:** 3 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 2) · **Caso de uso:** CU-07 Agregar producto al carrito
 
 > Como **cliente**, quiero **agregar juguetes a mi carrito**, para **comprar varios juguetes en un solo pedido**.
 
@@ -157,7 +157,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-06 · Cambiar cantidades y quitar juguetes del carrito
 
-**Clave esperada:** ETF-13 · **Épica:** ETF-3 Carrito de compras · **Puntos:** 3 · **Prioridad:** Alta · **Release:** v1.0 (Sprint 1) · **Caso de uso:** CU-08 Gestionar carrito
+**Clave esperada:** ETF-13 · **Épica:** ETF-3 Carrito de compras · **Puntos:** 3 · **Prioridad:** Alta · **Release:** v1.0 (Sprint 2) · **Caso de uso:** CU-08 Gestionar carrito
 
 > Como **cliente**, quiero **cambiar la cantidad de cada juguete o quitarlo de mi carrito**, para **ajustar mi compra antes de pagar**.
 
@@ -169,7 +169,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-07 · Ver subtotales y total del carrito
 
-**Clave esperada:** ETF-14 · **Épica:** ETF-3 Carrito de compras · **Puntos:** 2 · **Prioridad:** Alta · **Release:** v1.0 (Sprint 1) · **Caso de uso:** CU-08 Gestionar carrito
+**Clave esperada:** ETF-14 · **Épica:** ETF-3 Carrito de compras · **Puntos:** 2 · **Prioridad:** Alta · **Release:** v1.0 (Sprint 2) · **Caso de uso:** CU-08 Gestionar carrito
 
 > Como **cliente**, quiero **ver el subtotal de cada juguete y el total de mi carrito**, para **saber cuánto voy a pagar**.
 
@@ -181,7 +181,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-08 · Ingresar los datos de entrega y generar el pedido
 
-**Clave esperada:** ETF-15 · **Épica:** ETF-4 Compra y pago simulado · **Puntos:** 5 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 1) · **Caso de uso:** CU-09 Realizar compra
+**Clave esperada:** ETF-15 · **Épica:** ETF-4 Compra y pago simulado · **Puntos:** 5 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 2) · **Caso de uso:** CU-09 Realizar compra
 
 > Como **cliente**, quiero **ingresar los datos de entrega y confirmar mi carrito**, para **generar mi pedido**.
 
@@ -194,7 +194,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-09 · Pagar el pedido con pago simulado
 
-**Clave esperada:** ETF-16 · **Épica:** ETF-4 Compra y pago simulado · **Puntos:** 5 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 1) · **Caso de uso:** CU-09 Realizar compra, CU-10 Procesar pago simulado
+**Clave esperada:** ETF-16 · **Épica:** ETF-4 Compra y pago simulado · **Puntos:** 5 · **Prioridad:** Más alta · **Release:** v1.0 (Sprint 2) · **Caso de uso:** CU-09 Realizar compra, CU-10 Procesar pago simulado
 
 > Como **cliente**, quiero **pagar mi pedido con una tarjeta simulada**, para **completar la compra sin usar una pasarela de pago real**.
 
@@ -208,7 +208,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-10 · Consultar mi historial de pedidos
 
-**Clave esperada:** ETF-17 · **Épica:** ETF-5 Pedidos del cliente · **Puntos:** 2 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-11 Consultar mis pedidos
+**Clave esperada:** ETF-17 · **Épica:** ETF-5 Pedidos del cliente · **Puntos:** 2 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-11 Consultar mis pedidos
 
 > Como **cliente**, quiero **ver la lista de mis pedidos**, para **hacer seguimiento a mis compras**.
 
@@ -220,7 +220,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-11 · Ver el detalle y el estado de un pedido
 
-**Clave esperada:** ETF-18 · **Épica:** ETF-5 Pedidos del cliente · **Puntos:** 2 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-11 Consultar mis pedidos
+**Clave esperada:** ETF-18 · **Épica:** ETF-5 Pedidos del cliente · **Puntos:** 2 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-11 Consultar mis pedidos
 
 > Como **cliente**, quiero **ver el detalle de uno de mis pedidos**, para **saber qué compré y en qué estado está**.
 
@@ -232,7 +232,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-12 · Registrar y editar juguetes
 
-**Clave esperada:** ETF-19 · **Épica:** ETF-6 Administración del catálogo · **Puntos:** 5 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-12 Gestionar productos
+**Clave esperada:** ETF-19 · **Épica:** ETF-6 Administración del catálogo · **Puntos:** 5 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-12 Gestionar productos
 
 > Como **administrador**, quiero **registrar y editar juguetes con todos sus datos**, para **mantener actualizado el catálogo**.
 
@@ -246,7 +246,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-13 · Actualizar el stock
 
-**Clave esperada:** ETF-20 · **Épica:** ETF-6 Administración del catálogo · **Puntos:** 3 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-14 Actualizar stock
+**Clave esperada:** ETF-20 · **Épica:** ETF-6 Administración del catálogo · **Puntos:** 3 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-14 Actualizar stock
 
 > Como **administrador**, quiero **actualizar el stock de cada juguete**, para **que la tienda no ofrezca juguetes agotados**.
 
@@ -259,7 +259,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-14 · Consultar los pedidos de la tienda
 
-**Clave esperada:** ETF-21 · **Épica:** ETF-7 Administración de pedidos · **Puntos:** 3 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-15 Gestionar pedidos
+**Clave esperada:** ETF-21 · **Épica:** ETF-7 Administración de pedidos · **Puntos:** 3 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-15 Gestionar pedidos
 
 > Como **administrador**, quiero **ver todos los pedidos y filtrarlos por estado**, para **organizar los despachos**.
 
@@ -271,7 +271,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-15 · Cambiar el estado de un pedido
 
-**Clave esperada:** ETF-22 · **Épica:** ETF-7 Administración de pedidos · **Puntos:** 3 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-15 Gestionar pedidos
+**Clave esperada:** ETF-22 · **Épica:** ETF-7 Administración de pedidos · **Puntos:** 3 · **Prioridad:** Alta · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-15 Gestionar pedidos
 
 > Como **administrador**, quiero **cambiar el estado de un pedido**, para **informar al cliente cómo avanza su entrega**.
 
@@ -284,7 +284,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-16 · Buscar juguetes por nombre
 
-**Clave esperada:** ETF-23 · **Épica:** ETF-1 Catálogo de juguetes · **Puntos:** 2 · **Prioridad:** Media · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-03 Buscar y filtrar juguetes
+**Clave esperada:** ETF-23 · **Épica:** ETF-1 Catálogo de juguetes · **Puntos:** 2 · **Prioridad:** Media · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-03 Buscar y filtrar juguetes
 
 > Como **visitante**, quiero **buscar juguetes por su nombre**, para **encontrar rápido el juguete que busco**.
 
@@ -296,7 +296,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-17 · Filtrar juguetes por categoría, edad y precio
 
-**Clave esperada:** ETF-24 · **Épica:** ETF-1 Catálogo de juguetes · **Puntos:** 5 · **Prioridad:** Media · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-03 Buscar y filtrar juguetes
+**Clave esperada:** ETF-24 · **Épica:** ETF-1 Catálogo de juguetes · **Puntos:** 5 · **Prioridad:** Media · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-03 Buscar y filtrar juguetes
 
 > Como **visitante**, quiero **filtrar el catálogo por categoría, rango de edad y rango de precio**, para **ver solo los juguetes adecuados para quien los recibirá**.
 
@@ -309,7 +309,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-18 · Cerrar sesión
 
-**Clave esperada:** ETF-25 · **Épica:** ETF-2 Cuentas de cliente · **Puntos:** 1 · **Prioridad:** Media · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-06 Cerrar sesión
+**Clave esperada:** ETF-25 · **Épica:** ETF-2 Cuentas de cliente · **Puntos:** 1 · **Prioridad:** Media · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-06 Cerrar sesión
 
 > Como **cliente**, quiero **cerrar mi sesión**, para **que nadie más use mi cuenta en este dispositivo**.
 
@@ -320,7 +320,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-19 · Gestionar categorías
 
-**Clave esperada:** ETF-26 · **Épica:** ETF-6 Administración del catálogo · **Puntos:** 3 · **Prioridad:** Media · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-13 Gestionar categorías
+**Clave esperada:** ETF-26 · **Épica:** ETF-6 Administración del catálogo · **Puntos:** 3 · **Prioridad:** Media · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-13 Gestionar categorías
 
 > Como **administrador**, quiero **registrar, editar y eliminar categorías**, para **organizar el catálogo de juguetes**.
 
@@ -333,7 +333,7 @@ El número de cada historia (HU-01, HU-02…) sigue el orden de valor para el ne
 
 ### HU-20 · Eliminar juguetes
 
-**Clave esperada:** ETF-27 · **Épica:** ETF-6 Administración del catálogo · **Puntos:** 2 · **Prioridad:** Media · **Release:** v2.0 (Sprint 2) · **Caso de uso:** CU-12 Gestionar productos
+**Clave esperada:** ETF-27 · **Épica:** ETF-6 Administración del catálogo · **Puntos:** 2 · **Prioridad:** Media · **Release:** v2.0 (Sprint 3) · **Caso de uso:** CU-12 Gestionar productos
 
 > Como **administrador**, quiero **eliminar los juguetes que la tienda ya no vende**, para **que no aparezcan en el catálogo**.
 
