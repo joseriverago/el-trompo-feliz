@@ -3,7 +3,7 @@
 **Producto:** Tienda virtual de juguetes «El Trompo Feliz»  
 **Sprint:** ETF Sprint 3 (Jira, espacio `ETF`)  
 **Fecha del sprint:** se inició en Jira el 22/11/2026 a las 18:31, con fin previsto el 23/11/2026 a las 23:59. El trabajo se terminó el **28/11/2026**, después del fin previsto.  
-**Fecha de la Review:** 28/11/2026, con las 11 historias terminadas y antes de cerrar el sprint en Jira.  
+**Fecha de la Review:** 28/11/2026, con las 11 historias terminadas y antes de cerrar el sprint en Jira; la sección 9 se agregó al cerrarlo.  
 **Equipo Scrum:** José Luis Rivera Gonzales (Product Owner, Scrum Master y Developer)  
 **Partes interesadas:** el docente del curso, que tiene acceso al tablero de Jira, al repositorio y a la tienda publicada.
 
@@ -41,7 +41,7 @@ El Planning comprometió 11 historias (31 puntos) y 2 tareas técnicas, estimada
 | 10 | ETF-24 | HU-17 | Filtrar juguetes por categoría, edad y precio | 5 | 1,5 | 5 min | [#34](https://github.com/joseriverago/el-trompo-feliz/pull/34) | Terminado |
 | 11 | ETF-25 | HU-18 | Cerrar sesión | 1 | 0,25 | 5 min | [#35](https://github.com/joseriverago/el-trompo-feliz/pull/35) | Terminado |
 | 12 | ETF-26 | HU-19 | Gestionar categorías | 3 | 1,25 | 6 min | [#36](https://github.com/joseriverago/el-trompo-feliz/pull/36) | Terminado |
-| 13 | ETF-37 | T-10 | Actualizar los diagramas, el README y las evidencias | — | 1,5 | cerca de 2 h 15 min (2) | Este documento | Al integrar su PR |
+| 13 | ETF-37 | T-10 | Actualizar los diagramas, el README y las evidencias | — | 1,5 | cerca de 2 h (2) | [#37](https://github.com/joseriverago/el-trompo-feliz/pull/37) | Terminado |
 
 **Cómo se midió el tiempo real:** es el tiempo entre integraciones consecutivas en `main` (hora de Lima). En Jira, las historias de administración pasaron a Terminado recién después de probarlas en producción, así que sus tiempos de En curso incluyen esperas. El código se desarrolló con apoyo de un asistente de IA y la supervisión del Developer; por eso los tiempos reales son mucho menores que los estimados.
 
@@ -151,6 +151,8 @@ Se revisó la [Definición de Terminado](definicion-de-listo-y-terminado.md#defi
 
 ## 6. Burndown y velocidad
 
+![Burndown del Sprint 3 en Jira](../evidencias/sprint-3/s3-13-jira-burndown-sprint-3.png)
+
 | Fecha y hora aproximadas | Trabajo restante | Qué pasó |
 |---|---|---|
 | 22/11 18:31 | 31 puntos | Inicio del sprint |
@@ -163,6 +165,10 @@ Se revisó la [Definición de Terminado](definicion-de-listo-y-terminado.md#defi
 
 - **Velocidad del Sprint 3: 31 puntos**, todo lo comprometido, pero en 6 días de calendario en lugar de los 2 previstos. No se compara directamente con la del Sprint 2 (24 puntos en un día).
 - La línea queda plana entre el 22/11 a las 21:05 y el 28/11 a las 13:00: no se integró trabajo.
+
+El informe de velocidad de Jira compara los tres sprints: 29 puntos comprometidos y 5 terminados en el Sprint 1, 24 y 24 en el Sprint 2, y 31 y 31 en el Sprint 3. El promedio es de 20 puntos.
+
+![Informe de velocidad de Jira con los tres sprints](../evidencias/sprint-3/s3-14-jira-informe-de-velocidad.png)
 
 ## 7. Cambios en el Product Backlog
 
@@ -178,3 +184,18 @@ Se revisó la [Definición de Terminado](definicion-de-listo-y-terminado.md#defi
 | Una categoría cuyos únicos juguetes están eliminados no se puede borrar, porque los pedidos anteriores los conservan. La tienda lo explica. | Permitir reasignar los juguetes eliminados, o archivar la categoría. |
 | El aviso al comprar un juguete eliminado se probó solo en local. | Repetirlo en producción con un cliente de prueba. |
 | El plan gratuito de Render duerme la API tras 15 minutos sin visitas. | La tienda muestra un aviso mientras despierta. Antes de una demostración se abre `/salud`. |
+
+## 9. Cierre en Jira
+
+Después de la Review y la Retrospectiva, el 28/11/2026:
+
+1. **Las historias de administración pasaron a Terminado** con un comentario de verificación: [ETF-19](../evidencias/sprint-3/h12-14-jira-etf-19-terminado.png), [ETF-20](../evidencias/sprint-3/h13-10-jira-etf-20-terminado.png), [ETF-21](../evidencias/sprint-3/h14-07-jira-etf-21-terminado.png), [ETF-22](../evidencias/sprint-3/h15-10-jira-etf-22-terminado.png), [ETF-26](../evidencias/sprint-3/h19-15-jira-etf-26-terminado.png) y [ETF-27](../evidencias/sprint-3/h20-10-jira-etf-27-terminado.png). La «verificación de CI» que citan esos comentarios es el despliegue de Vercel.
+2. **T-10 (ETF-37) pasó a Terminado** tras integrar el PR #37 ([t10-01](../evidencias/sprint-3/t10-01-jira-etf-37-terminado.png)). El tablero quedó con las 13 actividades en Terminado ([t10-02](../evidencias/sprint-3/t10-02-jira-tablero-trece-terminadas.png)).
+3. **Se publicó la release v2.0** con fecha 28/11/2026 y 16 actividades, todas terminadas ([s3-07](../evidencias/sprint-3/s3-07-jira-publicar-v2-0.png), [s3-08](../evidencias/sprint-3/s3-08-jira-v2-0-publicada.png)).
+4. **Se completó el ETF Sprint 3** con sus 13 actividades y 31 puntos ([s3-09](../evidencias/sprint-3/s3-09-jira-sprint-3-todo-terminado.png), [s3-10](../evidencias/sprint-3/s3-10-jira-completar-sprint-3.png)). El backlog quedó vacío; Jira creó un ETF Sprint 4 sin actividades ([s3-11](../evidencias/sprint-3/s3-11-jira-sprint-3-completado.png)).
+5. **Las 7 épicas (ETF-1 a ETF-7) pasaron a Terminado** ([s3-12](../evidencias/sprint-3/s3-12-jira-epicas-terminadas.png)). El espacio no tiene actividades abiertas.
+
+<p>
+  <img src="../evidencias/sprint-3/s3-08-jira-v2-0-publicada.png" alt="Release v2.0 publicada en Jira" width="49%">
+  <img src="../evidencias/sprint-3/s3-12-jira-epicas-terminadas.png" alt="Las 7 épicas terminadas en Jira" width="49%">
+</p>
