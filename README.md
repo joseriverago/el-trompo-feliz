@@ -107,7 +107,8 @@ el-trompo-feliz/
     ├── scrum/         Product Backlog, Definición de Listo y de Terminado, importación a Jira,
     │                  Planning, Review y Retrospectiva de cada sprint
     ├── uml/           9 diagramas UML en PlantUML, con sus imágenes en uml/png
-    └── evidencias/    Capturas de cada sprint: Jira, GitHub, la tienda en local y publicada
+    └── evidencias/    Capturas de cada sprint: Jira, GitHub, la tienda en local y publicada;
+                       en rediseno/, la tienda publicada con la interfaz nueva
 ```
 
 ## Instalación y ejecución local
@@ -172,4 +173,4 @@ Los 9 diagramas están en [`docs/uml`](docs/uml/README.md), en PlantUML y en PNG
   - Sprint 1 (21/11/2026): [Sprint Review](docs/scrum/sprint-1-review.md) y [Retrospectiva](docs/scrum/sprint-1-retrospectiva.md). Velocidad: 5 puntos.
   - Sprint 2 (22/11/2026): [Sprint Planning](docs/scrum/sprint-2-planning.md), [Sprint Review](docs/scrum/sprint-2-review.md) y [Retrospectiva](docs/scrum/sprint-2-retrospectiva.md). Velocidad: 24 puntos; con él se terminó la release v1.0.
   - Sprint 3 (22 al 28/11/2026): [Sprint Planning](docs/scrum/sprint-3-planning.md), [Sprint Review](docs/scrum/sprint-3-review.md) y [Retrospectiva](docs/scrum/sprint-3-retrospectiva.md). Velocidad: 31 puntos; con él se completó la release v2.0.
-- Las capturas de cada paso están en [`docs/evidencias/sprint-1`](docs/evidencias/sprint-1), [`sprint-2`](docs/evidencias/sprint-2) y [`sprint-3`](docs/evidencias/sprint-3).
+- Las capturas de cada paso están en [`docs/evidencias/sprint-1`](docs/evidencias/sprint-1), [`sprint-2`](docs/evidencias/sprint-2) y [`sprint-3`](docs/evidencias/sprint-3). Las de la tienda publicada con la interfaz rediseñada (04/12/2026), en [`docs/evidencias/rediseno`](docs/evidencias/rediseno).
