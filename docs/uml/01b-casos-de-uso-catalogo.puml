@@ -1,0 +1,29 @@
+@startuml 01b-casos-de-uso-catalogo
+!include estilo.iuml
+left to right direction
+skinparam nodesep 30
+skinparam ranksep 90
+
+title Casos de uso (2/6) · Dominio Catálogo
+
+actor "Visitante" as Visitante
+actor "Cliente" as Cliente
+
+rectangle "El Trompo Feliz · Catálogo" {
+  usecase "**CU-01** Consultar catálogo\n<size:10>HU-01</size>" as CU01
+  usecase "**CU-02** Ver detalle de juguete\n<size:10>HU-02</size>" as CU02
+  usecase "**CU-03** Buscar y filtrar juguetes\n<size:10>HU-16, HU-17</size>" as CU03
+}
+
+' El cliente es un visitante que inició sesión: hereda sus casos de uso.
+Visitante <|-- Cliente
+Visitante -- CU01
+CU01 <.. CU02 : <<extend>>
+CU01 <.. CU03 : <<extend>>
+
+legend bottom left
+  • Línea continua: el actor participa en el caso de uso. Flecha discontinua «extend»: amplía el caso de uso de forma opcional.
+  • El catálogo no exige sesión; el Cliente lo usa igual que el Visitante porque hereda sus casos de uso.
+endlegend
+
+@enduml

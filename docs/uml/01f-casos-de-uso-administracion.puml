@@ -1,0 +1,35 @@
+@startuml 01f-casos-de-uso-administracion
+!include estilo.iuml
+left to right direction
+skinparam nodesep 25
+skinparam ranksep 90
+' Líneas como en la primera versión (el usuario las prefiere así): se anula el ortho de estilo.iuml.
+skinparam linetype splines
+
+title Casos de uso (6/6) · Dominio Administración
+
+actor "Administrador" as Administrador
+
+rectangle "El Trompo Feliz · Administración" {
+  usecase "**CU-12** Gestionar productos\n<size:10>HU-12, HU-20</size>" as CU12
+  usecase "**CU-13** Gestionar categorías\n<size:10>HU-19</size>" as CU13
+  usecase "**CU-14** Actualizar stock\n<size:10>HU-13</size>" as CU14
+  usecase "**CU-15** Gestionar pedidos\n<size:10>HU-14, HU-15</size>" as CU15
+  usecase "**CU-05** Iniciar sesión\n<size:10>(de Cuentas)</size>" as CU05
+}
+
+Administrador -- CU12
+Administrador -- CU13
+Administrador -- CU14
+Administrador -- CU15
+CU12 ..> CU05 : <<include>>
+CU13 ..> CU05 : <<include>>
+CU14 ..> CU05 : <<include>>
+CU15 ..> CU05 : <<include>>
+
+legend bottom left
+  • Los cuatro casos de uso incluyen el inicio de sesión y, además, exigen el rol ADMINISTRADOR (RolesGuard): un cliente no entra.
+  • Gestionar productos cubre registrar, editar (HU-12) y eliminar (HU-20); eliminar desactiva el juguete.
+endlegend
+
+@enduml

@@ -1,0 +1,29 @@
+@startuml 01d-casos-de-uso-carrito
+!include estilo.iuml
+left to right direction
+skinparam nodesep 30
+skinparam ranksep 90
+' Líneas como en la primera versión (el usuario las prefiere así): se anula el ortho de estilo.iuml.
+skinparam linetype splines
+
+title Casos de uso (4/6) · Dominio Carrito
+
+actor "Cliente" as Cliente
+
+rectangle "El Trompo Feliz · Carrito" {
+  usecase "**CU-07** Agregar producto al carrito\n<size:10>HU-05</size>" as CU07
+  usecase "**CU-08** Gestionar carrito\n<size:10>HU-06, HU-07</size>" as CU08
+  usecase "**CU-05** Iniciar sesión\n<size:10>(de Cuentas)</size>" as CU05
+}
+
+Cliente -- CU07
+Cliente -- CU08
+CU07 ..> CU05 : <<include>>
+CU08 ..> CU05 : <<include>>
+
+legend bottom left
+  • «include»: el caso de uso siempre contiene al otro. Sin sesión, «Agregar al carrito» lleva a iniciar sesión y después vuelve al juguete.
+  • El carrito se guarda en la base de datos por cliente: por eso los dos casos de uso exigen sesión.
+endlegend
+
+@enduml

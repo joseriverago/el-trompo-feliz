@@ -1,0 +1,35 @@
+@startuml 01c-casos-de-uso-cuentas
+!include estilo.iuml
+left to right direction
+skinparam nodesep 30
+skinparam ranksep 90
+' Líneas rectas sin ángulos: con ortho, la generalización y la asociación del Visitante se superponen.
+skinparam linetype polyline
+
+title Casos de uso (3/6) · Dominio Cuentas
+
+actor "Visitante" as Visitante
+actor "Cliente" as Cliente
+actor "Administrador" as Administrador
+
+rectangle "El Trompo Feliz · Cuentas" {
+  usecase "**CU-04** Registrarse\n<size:10>HU-03</size>" as CU04
+  usecase "**CU-05** Iniciar sesión\n<size:10>HU-04</size>" as CU05
+  usecase "**CU-06** Cerrar sesión\n<size:10>HU-18</size>" as CU06
+}
+
+' El Administrador va a la derecha del sistema para que sus líneas no crucen las del Visitante.
+Visitante <|-[norank]- Cliente
+Visitante -- CU04
+Visitante -- CU05
+Cliente -- CU06
+CU05 -- Administrador
+CU06 -- Administrador
+
+legend bottom left
+  • El Visitante se registra o inicia sesión; al hacerlo pasa a ser Cliente.
+  • El Administrador también inicia y cierra sesión: su cuenta se crea con los datos semilla, no con el registro.
+  • CU-05 es el caso de uso que incluyen todos los que exigen sesión (Carrito, Compra y pedidos, Administración).
+endlegend
+
+@enduml
