@@ -17,7 +17,7 @@ const COLOR_AVISO: Record<Aviso["tipo"], string> = {
  * Botón «Agregar al carrito» del catálogo y del detalle (HU-05). Solo se muestra si el
  * juguete tiene stock. Sin sesión lleva a iniciar sesión y después vuelve a esta página.
  */
-export function BotonAgregarCarrito({ jugueteId, className = "" }: { jugueteId: number; className?: string }) {
+export function BotonAgregarCarrito({ jugueteId, className = "", compacto = false }: { jugueteId: number; className?: string; compacto?: boolean }) {
   const router = useRouter();
   const ruta = usePathname();
   const sesion = useSesion();
@@ -68,12 +68,12 @@ export function BotonAgregarCarrito({ jugueteId, className = "" }: { jugueteId: 
         type="button"
         onClick={agregar}
         disabled={enviando}
-        className="h-10 rounded-full bg-amber-500 px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-400 disabled:cursor-wait disabled:opacity-70"
+        className="h-11 rounded-xl bg-amber-500 px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-400 disabled:cursor-wait disabled:opacity-70"
       >
-        {enviando ? "Agregando…" : "Agregar al carrito"}
+        {enviando ? "Agregando…" : compacto ? "Agregar" : "Agregar al carrito"}
       </button>
       {/* aria-live: el lector de pantalla anuncia el resultado sin mover el foco. */}
-      <p aria-live="polite" className={`min-h-5 text-center text-sm font-medium ${aviso ? COLOR_AVISO[aviso.tipo] : ""}`}>
+      <p aria-live="polite" className={`empty:hidden text-center text-sm font-medium ${aviso ? COLOR_AVISO[aviso.tipo] : ""}`}>
         {aviso?.texto}
       </p>
     </div>

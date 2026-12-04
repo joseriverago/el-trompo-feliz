@@ -1,5 +1,6 @@
 "use client";
 
+import { imagenJuguete } from "@/lib/imagen-juguete";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DialogoConfirmacion } from "@/components/dialogo-confirmacion";
@@ -153,7 +154,7 @@ export function VistaAdminJuguetes({ guardadoId }: Props) {
                     <div className="flex items-center gap-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={juguete.imagenUrl}
+                        src={imagenJuguete(juguete.imagenUrl)}
                         alt=""
                         loading="lazy"
                         className="h-10 w-14 shrink-0 rounded-md bg-zinc-100 object-cover dark:bg-zinc-800"

@@ -1,15 +1,34 @@
-import Link from "next/link";
-import { MenuCuenta } from "@/components/menu-cuenta";
+"use client";
 
-export function Encabezado() {
+import { createContext, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { MenuCuenta } from "@/components/menu-cuenta";
+import { Marca } from "@/components/marca";
+import { useSesion } from "@/lib/sesion";
+
+export const EspacioBusqueda = createContext<HTMLDivElement | null>(null);
+
+export function MarcoTienda({ children }: { children: ReactNode }) {
+  const ruta = usePathname();
+  const sesion = useSesion();
+  const [espacio, setEspacio] = useState<HTMLDivElement | null>(null);
+  // En «Administración» la barra lateral reemplaza a la cabecera, pero solo para el administrador:
+  // un cliente que entra ahí sigue viendo la cabecera junto al aviso de «sin acceso». Mientras se lee
+  // la sesión (undefined) no se dibuja, para que al administrador no le aparezca y desaparezca.
+  const conCabecera =
+    !ruta.startsWith("/admin") || (sesion !== undefined && sesion?.usuario.rol !== "ADMINISTRADOR");
   return (
-    <header className="bg-amber-400 text-zinc-950">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-        <Link href="/" className="text-xl font-bold tracking-tight">
-          El Trompo Feliz
-        </Link>
-        <MenuCuenta />
-      </div>
-    </header>
+    <EspacioBusqueda.Provider value={espacio}>
+      {conCabecera && (
+        <header className="cabecera">
+          <div className="cabecera-interior">
+            <Marca />
+            {ruta === "/" && <div ref={setEspacio} className="busqueda-cabecera" />}
+            <MenuCuenta key={ruta} />
+          </div>
+        </header>
+      )}
+      {children}
+    </EspacioBusqueda.Provider>
   );
 }

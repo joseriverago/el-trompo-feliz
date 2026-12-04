@@ -38,7 +38,7 @@ export function ContadorCarrito({ token }: { token: string }) {
       className="-mx-2 flex items-center gap-1.5 rounded-full px-2 py-1 text-sm font-semibold transition-colors hover:bg-amber-300"
     >
       <IconoCarrito className="h-5 w-5" />
-      <span className="sr-only">Ver tu carrito:</span>
+      <span>Carrito</span>
       {unidades !== undefined && (
         <span className="min-w-6 rounded-full bg-zinc-950 px-2 py-0.5 text-center text-xs text-amber-300">
           {unidades}
