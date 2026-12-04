@@ -5,7 +5,7 @@ skinparam nodesep 40
 skinparam ranksep 60
 hide empty members
 
-title Subsistemas e interfaces (2/2) · Operaciones de cada interfaz y clase que la realiza
+title Subsistemas e interfaces (3/3) · Operaciones de cada interfaz y clase que la realiza
 
 package "Catálogo" <<subsystem>> {
   interface ICatalogo {

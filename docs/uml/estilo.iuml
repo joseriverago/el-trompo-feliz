@@ -67,3 +67,5 @@ skinparam legend {
 }
 skinparam wrapWidth 240
 skinparam maxMessageSize 180
+' Líneas rectas en ángulo recto: cada relación se sigue sin curvas.
+skinparam linetype ortho
