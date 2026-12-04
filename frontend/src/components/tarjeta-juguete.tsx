@@ -22,6 +22,8 @@ export function TarjetaJuguete({ juguete }: { juguete: JugueteCatalogo }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-4">
+        {/* HU-01, criterio 1: la tarjeta muestra imagen, nombre, precio, categoría y edad recomendada. */}
+        <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">{juguete.categoria.nombre}</p>
         <h2 className="text-lg font-bold leading-snug">
           {/* El enlace cubre toda la tarjeta (after:inset-0): un clic en cualquier parte abre el detalle. */}
           <Link
