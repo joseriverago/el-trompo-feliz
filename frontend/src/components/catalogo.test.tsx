@@ -65,6 +65,7 @@ describe("Catalogo: filtros (HU-17)", () => {
     await usuario.type(screen.getByLabelText("Buscar juguetes por nombre"), "osito");
     await usuario.selectOptions(screen.getByLabelText("Categoría"), "Peluches");
     await usuario.selectOptions(screen.getByLabelText("Edad"), "13+");
+    await usuario.click(screen.getByText("Precio"));
     await usuario.type(screen.getByLabelText("Precio mínimo (S/)"), "20,50");
     await usuario.type(screen.getByLabelText("Precio máximo (S/)"), "60");
     await usuario.click(screen.getByRole("button", { name: "Aplicar filtros" }));
@@ -92,6 +93,7 @@ describe("Catalogo: filtros (HU-17)", () => {
     render(<Catalogo />);
     await screen.findByText("2 juguetes");
 
+    await usuario.click(screen.getByText("Precio"));
     await usuario.type(screen.getByLabelText("Precio mínimo (S/)"), "60");
     await usuario.type(screen.getByLabelText("Precio máximo (S/)"), "20{Enter}");
 

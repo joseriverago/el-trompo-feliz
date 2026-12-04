@@ -12,7 +12,7 @@ type Estado =
   | { tipo: "listo"; juguetes: JugueteCatalogo[] }
   | { tipo: "error" };
 
-const CUADRICULA = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+const CUADRICULA = "grid gap-4 sm:grid-cols-2 lg:grid-cols-4";
 
 /**
  * Catálogo de juguetes con búsqueda (HU-16) y filtros (HU-17). Se carga en el navegador para mostrar un
@@ -47,7 +47,10 @@ export function Catalogo() {
 
   return (
     <>
-      <BuscadorCatalogo onBuscar={buscar} />
+      <div className="barra-filtros">
+        <BuscadorCatalogo onBuscar={buscar} hayFiltros={Boolean(consultaCatalogo(filtros))} />
+        {estado.tipo === "listo" && <p>{estado.juguetes.length} {estado.juguetes.length === 1 ? "juguete" : "juguetes"}</p>}
+      </div>
       <Resultados
         estado={estado}
         sinResultados={mensajeSinResultados(filtros)}
@@ -108,9 +111,6 @@ function Resultados({ estado, sinResultados, onReintentar }: PropsResultados) {
 
   return (
     <section className="mt-8">
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
-        {estado.juguetes.length} {estado.juguetes.length === 1 ? "juguete" : "juguetes"}
-      </p>
       <div className={`mt-4 ${CUADRICULA}`}>
         {estado.juguetes.map((juguete) => (
           <TarjetaJuguete key={juguete.id} juguete={juguete} />

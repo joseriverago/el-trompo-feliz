@@ -47,7 +47,8 @@ describe("VistaInventario (HU-13)", () => {
     const usuario = userEvent.setup();
     render(<VistaInventario />);
 
-    const campo = await screen.findByLabelText("Nueva cantidad de Trompo de madera");
+    await usuario.click((await screen.findByText("Trompo de madera")).closest("tr")!.querySelector("summary")!);
+    const campo = screen.getByLabelText("Nueva cantidad de Trompo de madera");
     await usuario.clear(campo);
     await usuario.type(campo, "25");
     await usuario.click(within(fila("Trompo de madera")).getByRole("button", { name: "Guardar" }));
@@ -63,7 +64,8 @@ describe("VistaInventario (HU-13)", () => {
     const usuario = userEvent.setup();
     render(<VistaInventario />);
 
-    const campo = await screen.findByLabelText("Nueva cantidad de Ajedrez de madera");
+    await usuario.click((await screen.findByText("Ajedrez de madera")).closest("tr")!.querySelector("summary")!);
+    const campo = screen.getByLabelText("Nueva cantidad de Ajedrez de madera");
     await usuario.clear(campo);
     await usuario.type(campo, cantidad);
     await usuario.click(within(fila("Ajedrez de madera")).getByRole("button", { name: "Guardar" }));

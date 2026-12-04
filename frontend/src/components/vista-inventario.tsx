@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { imagenJuguete } from "@/lib/imagen-juguete";
 import { clasesCampo } from "@/components/campo-formulario";
 import {
   actualizarStock,
@@ -58,25 +59,22 @@ function FilaInventario({ token, juguete, onActualizado, onEliminado }: PropsFil
   }
 
   return (
-    <tr className={bajo ? "bg-amber-50 dark:bg-amber-950/30" : undefined}>
-      <td className="py-3 pl-2 pr-4">
-        <span className="font-medium">{juguete.nombre}</span>
-        <span className="block text-xs text-zinc-500 dark:text-zinc-400">{juguete.categoria.nombre}</span>
+    <tr>
+      <td><div className="producto-inventario">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={imagenJuguete(juguete.imagenUrl)} alt="" loading="lazy" />
+        <strong>{juguete.nombre}</strong>
+      </div></td>
+      <td>{juguete.categoria.nombre}</td>
+      <td className="font-bold tabular-nums">{juguete.stock}</td>
+      <td>
+        <span className={`estado-stock ${juguete.stock === 0 ? "agotado" : bajo ? "bajo" : "disponible"}`}>
+          {juguete.stock === 0 ? "Agotado" : bajo ? "Stock bajo" : "Disponible"}
+        </span>
       </td>
-      <td className="py-3 pr-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="w-10 text-right text-base font-semibold tabular-nums">{juguete.stock}</span>
-          {bajo && (
-            <span className="rounded-full bg-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-500/25 dark:text-amber-200">
-              Stock bajo
-            </span>
-          )}
-          {juguete.stock === 0 && (
-            <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-semibold text-white">Agotado</span>
-          )}
-        </div>
-      </td>
-      <td className="py-3 pr-2">
+      <td>
+        <details className="editar-stock">
+          <summary>Actualizar stock</summary>
         <form noValidate onSubmit={guardar} className="flex flex-col items-end gap-1">
           <div className="flex items-center gap-2">
             <label htmlFor={idCampo} className="sr-only">
@@ -113,6 +111,7 @@ function FilaInventario({ token, juguete, onActualizado, onEliminado }: PropsFil
             </p>
           ) : null}
         </form>
+        </details>
       </td>
     </tr>
   );
@@ -126,6 +125,7 @@ function FilaInventario({ token, juguete, onActualizado, onEliminado }: PropsFil
 export function VistaInventario() {
   const token = useSesion()?.token;
   const [juguetes, setJuguetes] = useState<JugueteCatalogo[] | "fallo" | null>(null);
+  const [busqueda, setBusqueda] = useState("");
   const [soloBajo, setSoloBajo] = useState(false);
   const [intento, setIntento] = useState(0);
 
@@ -153,11 +153,15 @@ export function VistaInventario() {
 
   const lista = Array.isArray(juguetes) ? juguetes : [];
   const conStockBajo = lista.filter((juguete) => tieneStockBajo(juguete.stock)).length;
-  const visibles = soloBajo ? lista.filter((juguete) => tieneStockBajo(juguete.stock)) : lista;
+  const visibles = lista.filter((juguete) =>
+    (!soloBajo || tieneStockBajo(juguete.stock)) &&
+    juguete.nombre.toLocaleLowerCase("es").includes(busqueda.trim().toLocaleLowerCase("es"))
+  );
 
   return (
     <section className="mt-6">
       <h1 className="text-3xl font-bold tracking-tight">Inventario</h1>
+      <input type="search" aria-label="Buscar juguete" placeholder="Buscar juguete" className="buscar-inventario" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} />
       {Array.isArray(juguetes) && (
         <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
           <p className="text-zinc-600 dark:text-zinc-400">
@@ -207,13 +211,13 @@ export function VistaInventario() {
       )}
 
       {Array.isArray(juguetes) && token && (
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full min-w-[36rem] text-left text-sm">
+        <div className="tabla-inventario mt-5 overflow-x-auto">
+          <table className="w-full min-w-[46rem] text-left text-sm">
             <thead className="border-b border-zinc-200 text-xs uppercase tracking-wide text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
               <tr>
-                <th scope="col" className="py-3 pl-2 pr-4 font-semibold">Juguete</th>
-                <th scope="col" className="py-3 pr-4 font-semibold">Stock actual</th>
-                <th scope="col" className="py-3 pr-2 text-right font-semibold">Nueva cantidad</th>
+                {["Juguete", "Categoría", "Stock", "Estado", "Acción"].map((columna) => (
+                  <th scope="col" key={columna}>{columna}</th>
+                ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
@@ -229,7 +233,7 @@ export function VistaInventario() {
             </tbody>
           </table>
           {visibles.length === 0 && (
-            <p className="py-10 text-center text-zinc-600 dark:text-zinc-400">Ningún juguete tiene stock bajo.</p>
+            <p className="py-10 text-center text-zinc-600 dark:text-zinc-400">{busqueda ? "No hay juguetes que coincidan con la búsqueda." : soloBajo ? "Ningún juguete tiene stock bajo." : "Por ahora no hay juguetes disponibles."}</p>
           )}
         </div>
       )}

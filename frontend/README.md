@@ -41,3 +41,12 @@ Proyecto conectado al repositorio de GitHub. Cada cambio integrado en `main` se 
 | `/juguetes/[id]` | Detalle de un juguete (HU-02): además, descripción y unidades disponibles. Si no existe, muestra «Juguete no encontrado» con un enlace al catálogo |
 
 El catálogo y el detalle se cargan en el navegador desde `GET /juguetes` y `GET /juguetes/:id`. Mientras la API de Render despierta muestra un aviso de carga, y si no responde ofrece el botón «Reintentar».
+
+## Fotos del catálogo
+
+La API guarda en `imagenUrl` las imágenes de muestra de la semilla (placehold.co). La tienda las cambia por las fotos de `public/juguetes` con `imagenJuguete` (`src/lib/imagen-juguete.ts`), que reconoce solo esas 12 URL exactas:
+
+- Cualquier otra imagen (un juguete nuevo, o uno al que el administrador le cambió la URL) se muestra tal cual.
+- En «Editar juguete», el campo «Imagen (URL)» sigue mostrando la URL de muestra, porque es la que guarda la base de datos.
+- Cada foto se llama como su juguete, sin tildes y con guiones (`trompo-de-madera-clasico.webp`).
+- Si cambia la semilla (`backend/src/database/semilla/datos-semilla.ts`), la prueba `src/lib/imagen-juguete.test.ts` falla hasta que se actualice el mapa.

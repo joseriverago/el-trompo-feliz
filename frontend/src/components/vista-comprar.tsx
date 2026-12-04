@@ -1,5 +1,6 @@
 "use client";
 
+import { imagenJuguete } from "@/lib/imagen-juguete";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -32,7 +33,7 @@ function ResumenCompra({ carrito }: { carrito: Carrito }) {
           return (
             <li key={item.id} className="flex items-start gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.imagenUrl} alt="" className="h-12 w-14 shrink-0 rounded-lg bg-zinc-100 object-cover dark:bg-zinc-800" />
+              <img src={imagenJuguete(item.imagenUrl)} alt="" className="h-12 w-14 shrink-0 rounded-lg bg-zinc-100 object-cover dark:bg-zinc-800" />
               <div className="min-w-0 flex-1">
                 <p className="font-medium leading-snug">{item.nombre}</p>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">

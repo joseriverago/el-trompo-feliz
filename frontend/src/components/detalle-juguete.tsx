@@ -1,5 +1,6 @@
 "use client";
 
+import { imagenJuguete } from "@/lib/imagen-juguete";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BotonAgregarCarrito } from "@/components/boton-agregar-carrito";
@@ -100,12 +101,13 @@ export function DetalleJuguete({ id }: { id: string }) {
   return (
     <article>
       <VolverAlCatalogo />
+      <h1 className="mt-4 text-3xl font-extrabold md:hidden">{juguete.nombre}</h1>
       <div className="mt-6 grid gap-8 md:grid-cols-2">
         <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800">
           {/* <img> y no next/image: el administrador puede registrar imágenes de cualquier sitio. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={juguete.imagenUrl}
+            src={imagenJuguete(juguete.imagenUrl)}
             alt={juguete.nombre}
             className={`h-full w-full object-cover ${juguete.agotado ? "opacity-60 grayscale" : ""}`}
           />
@@ -121,7 +123,7 @@ export function DetalleJuguete({ id }: { id: string }) {
             <p className="text-sm font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
               {juguete.categoria.nombre}
             </p>
-            <h1 className="mt-1 text-3xl font-bold tracking-tight">{juguete.nombre}</h1>
+            <h1 className="mt-1 hidden text-4xl font-extrabold tracking-tight md:block">{juguete.nombre}</h1>
           </div>
           <p className="text-3xl font-bold">{formatearPrecio(juguete.precio)}</p>
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
@@ -132,6 +134,7 @@ export function DetalleJuguete({ id }: { id: string }) {
             <dt className="text-zinc-500 dark:text-zinc-400">Unidades disponibles</dt>
             <dd className="font-medium">{juguete.stock}</dd>
           </dl>
+          {!juguete.agotado && <p className="font-bold text-green-700">● Disponible</p>}
           {juguete.agotado ? (
             <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950/60 dark:text-red-300">
               Agotado: por ahora no hay unidades de este juguete.

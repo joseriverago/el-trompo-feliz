@@ -1,5 +1,6 @@
 "use client";
 
+import { IconoCarrito } from "@/components/icono-carrito";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ContadorCarrito } from "@/components/contador-carrito";
@@ -22,44 +23,34 @@ export function MenuCuenta() {
   // Mientras se lee la sesión guardada, se reserva el espacio para que el encabezado no salte.
   if (sesion === undefined) return <span className="h-9" aria-hidden="true" />;
 
-  if (sesion) {
-    const primerNombre = sesion.usuario.nombre.split(" ")[0];
-    return (
-      <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
-        {sesion.usuario.rol === "ADMINISTRADOR" && (
-          <Link href="/admin" className="text-sm font-semibold hover:underline">
-            Administración
-          </Link>
-        )}
-        <Link href="/pedidos" className="text-sm font-semibold hover:underline">
-          Mis pedidos
-        </Link>
-        <ContadorCarrito token={sesion.token} />
-        <p className="text-sm" title={sesion.usuario.nombre}>
-          Hola, <span className="font-semibold">{primerNombre}</span>
-        </p>
-        <button
-          type="button"
-          onClick={salir}
-          className="rounded-full border border-zinc-950/30 px-4 py-1.5 text-sm font-semibold transition-colors hover:bg-zinc-950 hover:text-amber-300"
-        >
-          Cerrar sesión
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <nav aria-label="Cuenta" className="flex items-center gap-4">
-      <Link href="/iniciar-sesion" className="text-sm font-semibold hover:underline">
-        Iniciar sesión
-      </Link>
-      <Link
-        href="/registro"
-        className="rounded-full bg-zinc-950 px-4 py-2 text-sm font-semibold text-amber-300 transition-colors hover:bg-zinc-800"
-      >
-        Crear cuenta
-      </Link>
+    <nav aria-label="Cuenta" className="menu-cuenta">
+      <details className="cuenta">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+            <circle cx="12" cy="7" r="4" /><path d="M3 21v-2a9 6 0 0 1 18 0v2Z" />
+          </svg>
+          <span>Mi cuenta</span>
+        </summary>
+        <div className="cuenta-opciones">
+          {sesion ? (
+            <>
+              <strong>{sesion.usuario.nombre}</strong>
+              {sesion.usuario.rol === "ADMINISTRADOR" && <Link href="/admin">Administración</Link>}
+              <Link href="/pedidos">Mis pedidos</Link>
+              <button type="button" onClick={salir}>Cerrar sesión</button>
+            </>
+          ) : (
+            <>
+              <Link href="/iniciar-sesion">Iniciar sesión</Link>
+              <Link href="/registro">Crear cuenta</Link>
+            </>
+          )}
+        </div>
+      </details>
+      {sesion ? <ContadorCarrito token={sesion.token} /> : (
+        <Link href="/carrito" aria-label="Carrito"><IconoCarrito className="size-6" /><span>Carrito</span></Link>
+      )}
     </nav>
   );
 }

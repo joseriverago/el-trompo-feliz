@@ -1,5 +1,6 @@
 "use client";
 
+import { imagenJuguete } from "@/lib/imagen-juguete";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -90,7 +91,7 @@ export function LineaCarrito({ item, token, onRecargar }: Props) {
       <Link href={enlace} className="shrink-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={item.imagenUrl}
+          src={imagenJuguete(item.imagenUrl)}
           alt={item.nombre}
           className="h-16 w-20 rounded-xl bg-zinc-100 object-cover sm:h-20 sm:w-28 dark:bg-zinc-800"
         />

@@ -34,6 +34,7 @@ describe("Cerrar sesión (HU-18)", () => {
       </>,
     );
 
+    await usuario.click(screen.getByText("Mi cuenta"));
     await usuario.click(screen.getByRole("button", { name: "Cerrar sesión" }));
 
     expect(localStorage.getItem("trompo-feliz.sesion")).toBeNull();
@@ -46,6 +47,7 @@ describe("Cerrar sesión (HU-18)", () => {
     entrar();
     const usuario = userEvent.setup();
     render(<MenuCuenta />);
+    await usuario.click(screen.getByText("Mi cuenta"));
     await usuario.click(screen.getByRole("button", { name: "Cerrar sesión" }));
 
     render(<PaginaProtegida />);
