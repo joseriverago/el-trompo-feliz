@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import helmet from 'helmet';
 import { AppModule } from './app.module.js';
 import { cargarEntorno } from './config/cargar-entorno.js';
 import { origenesPermitidos } from './config/origenes-cors.js';
@@ -8,6 +9,8 @@ cargarEntorno();
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  // Cabeceras de seguridad (nosniff, no incrustar en iframes, HSTS…) y sin «x-powered-by: Express».
+  app.use(helmet());
   // Solo el frontend (Vercel o local) puede llamar a la API desde el navegador.
   app.enableCors({ origin: origenesPermitidos() });
   // Valida el cuerpo de cada petición con su DTO y descarta los campos que el DTO no declara.

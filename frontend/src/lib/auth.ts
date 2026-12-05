@@ -15,9 +15,10 @@ export interface DatosInicioSesion {
 export type ErroresRegistro = Partial<Record<keyof DatosRegistro, string>>;
 export type ErroresInicioSesion = Partial<Record<keyof DatosInicioSesion, string>>;
 
+/** Si la API frena los intentos (429), `mensaje` trae DEMASIADOS_INTENTOS y `errores` llega vacío. */
 export type ResultadoRegistro =
   | { ok: true; sesion: Sesion }
-  | { ok: false; errores: ErroresRegistro };
+  | { ok: false; errores: ErroresRegistro; mensaje?: string };
 
 /** Si la API rechaza las credenciales, `mensaje` trae el texto genérico y `errores` llega vacío. */
 export type ResultadoInicioSesion =
@@ -26,6 +27,9 @@ export type ResultadoInicioSesion =
 
 /** El mismo texto que responde la API: no dice si falló el correo o la contraseña. */
 export const CREDENCIALES_INCORRECTAS = "Correo o contraseña incorrectos";
+
+/** La API admite 5 intentos de registro o inicio de sesión por minuto; después responde 429. */
+export const DEMASIADOS_INTENTOS = "Demasiados intentos. Espera un minuto e inténtalo de nuevo.";
 
 const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -97,6 +101,9 @@ export async function registrar(datos: DatosRegistro): Promise<ResultadoRegistro
   if (respuesta.status === 400 || respuesta.status === 409) {
     return { ok: false, errores: await erroresDe<ErroresRegistro>(respuesta) };
   }
+  if (respuesta.status === 429) {
+    return { ok: false, errores: {}, mensaje: DEMASIADOS_INTENTOS };
+  }
   throw new Error(`La API respondió ${respuesta.status}`);
 }
 
@@ -115,6 +122,9 @@ export async function iniciarSesion(datos: DatosInicioSesion): Promise<Resultado
   }
   if (respuesta.status === 400) {
     return { ok: false, errores: await erroresDe<ErroresInicioSesion>(respuesta) };
+  }
+  if (respuesta.status === 429) {
+    return { ok: false, errores: {}, mensaje: DEMASIADOS_INTENTOS };
   }
   throw new Error(`La API respondió ${respuesta.status}`);
 }

@@ -1,10 +1,23 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  HttpCode,
+  HttpStatus,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
+import { ThrottlerGuard } from '@nestjs/throttler';
 import { AuthService } from './auth.service.js';
 import { InicioSesionDto } from './dto/inicio-sesion.dto.js';
 import { RegistroDto } from './dto/registro.dto.js';
 import type { SesionDto } from './sesion.js';
 
+/**
+ * Registro e inicio de sesión. ThrottlerGuard limita los intentos por cliente (5 por minuto,
+ * ver limite-intentos.ts): pasado el límite responde 429 «Demasiados intentos…».
+ */
 @Controller('auth')
+@UseGuards(ThrottlerGuard)
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 

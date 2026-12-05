@@ -65,7 +65,10 @@ export function FormularioRegistro() {
         router.push("/");
         return;
       }
-      if (!mostrarErrores(resultado.errores)) {
+      if (resultado.mensaje) {
+        // Demasiados intentos (429): no es un error de un campo.
+        setErrorGeneral(resultado.mensaje);
+      } else if (!mostrarErrores(resultado.errores)) {
         setErrorGeneral("No pudimos crear tu cuenta. Revisa los datos e inténtalo de nuevo.");
       }
     } catch {

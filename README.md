@@ -59,7 +59,7 @@ Las páginas de `/admin` y sus rutas de la API solo admiten cuentas con rol admi
 | Capa | Tecnología | Despliegue |
 |---|---|---|
 | Frontend | Next.js 16 (App Router), React 19 y Tailwind CSS 4, en TypeScript | Vercel |
-| Backend | API REST con NestJS 12 y TypeORM, en TypeScript. Sesión con JWT y contraseñas cifradas con bcrypt | Render |
+| Backend | API REST con NestJS 12 y TypeORM, en TypeScript. Sesión con JWT, contraseñas cifradas con bcrypt, límite de 5 intentos por minuto en registro e inicio de sesión y cabeceras de seguridad con helmet | Render |
 | Base de datos | PostgreSQL 18 | Neon |
 | Pruebas | Vitest (243 pruebas en el backend y 84 en el frontend, con Testing Library) | — |
 | Modelado | PlantUML | — |
