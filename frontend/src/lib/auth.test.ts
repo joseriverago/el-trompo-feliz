@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { validarInicioSesion, validarRegistro } from "@/lib/auth";
+import {
+  DEMASIADOS_INTENTOS,
+  iniciarSesion,
+  registrar,
+  validarInicioSesion,
+  validarRegistro,
+} from "@/lib/auth";
+import { simularApi } from "@/test/respuestas";
 
 const VALIDOS = { nombre: "Begoña Ñahui Ávila", correo: "begona.nahui@correo.pe", contrasena: "Trompo2026" };
 
@@ -58,5 +65,23 @@ describe("validarInicioSesion (HU-04)", () => {
       correo: "Ingresa tu correo",
       contrasena: "Ingresa tu contraseña",
     });
+  });
+});
+
+describe("Límite de intentos de la API (429)", () => {
+  const LIMITE = { estado: 429, cuerpo: { statusCode: 429, message: DEMASIADOS_INTENTOS } };
+
+  it("al iniciar sesión muestra «Demasiados intentos» en vez de un error de conexión", async () => {
+    simularApi(LIMITE);
+    await expect(iniciarSesion({ correo: "rosa@correo.pe", contrasena: "Trompo2026" })).resolves.toEqual({
+      ok: false,
+      errores: {},
+      mensaje: DEMASIADOS_INTENTOS,
+    });
+  });
+
+  it("al registrarse también", async () => {
+    simularApi(LIMITE);
+    await expect(registrar(VALIDOS)).resolves.toEqual({ ok: false, errores: {}, mensaje: DEMASIADOS_INTENTOS });
   });
 });

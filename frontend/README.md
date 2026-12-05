@@ -2,6 +2,8 @@
 
 Aplicación en Next.js (App Router) con Tailwind CSS y TypeScript. Se despliega en Vercel.
 
+`next.config.ts` agrega cabeceras de seguridad a todas las páginas: una política de contenido (CSP) que solo permite scripts del propio sitio y llamadas a la API (`NEXT_PUBLIC_API_URL`), y que impide mostrar la tienda dentro de un iframe; además `X-Content-Type-Options`, `Referrer-Policy` y `Permissions-Policy`.
+
 ## Comandos
 
 | Comando | Para qué sirve |
